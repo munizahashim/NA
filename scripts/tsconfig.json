@@ -1,0 +1,14 @@
+{
+  // The verification scripts run under Node via tsx, not under Metro, so they
+  // need Node's globals (`process`, `node:fs`). Keeping them in their own project
+  // avoids pulling Node types into the React Native app code, where `process`
+  // meaning something different is a real source of confusion.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true
+  },
+  "include": ["./**/*.ts", "../src/**/*.ts"]
+}

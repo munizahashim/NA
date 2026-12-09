@@ -1,0 +1,2586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A private companion for 12-step recovery: clean-time counter, step work, daily readings, craving toolkit, journal and verified helplines. Everything stays on your device.">
+<meta name="theme-color" content="#1A38A0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E1A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anchor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A38A0' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='5' r='2.4'/%3E%3Cpath d='M12 7.4V21M7.6 11H16.4'/%3E%3Cpath d='M4 14a8 8 0 0 0 16 0'/%3E%3C/svg%3E">
+</head>
+<body>
+<title>Anchor Recovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+/* ---------------------------------------------------------------------------
+   Tokens. Lifted from the Anchor project's src/theme/theme.ts so the web
+   companion and the native app read as one product. Royal blue carries every
+   action; danger is reserved for genuine urgency; gold marks milestones.
+   --------------------------------------------------------------------------- */
+:root {
+  --canvas:#F4F6FB;
+  --surface:#FFFFFF;
+  --surface-alt:#EBEFF9;
+  --text:#151A2B;
+  --text-muted:#5A6178;
+  --text-faint:#8C93A8;
+  --on-primary:#FFFFFF;
+  --primary:#1D3FA5;
+  --primary-pressed:#16307E;
+  --primary-soft:#DEE5F8;
+  --deep:#1A38A0;
+  --deep-2:#122A80;
+  --on-deep:#FFFFFF;
+  --border:#DDE3F0;
+  --border-strong:#C2CCE4;
+  --gold:#B07B1E;
+  --gold-soft:#FAF0DA;
+  --danger:#A8352C;
+  --danger-soft:#FBE9E7;
+  --success:#1F7A45;
+  --success-soft:#E2F3E8;
+  --shadow-card:0 5px 14px rgba(10,18,48,.07);
+  --shadow-raised:0 10px 22px rgba(10,18,48,.14);
+
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:26px; --r-pill:999px;
+}
+:root:not([data-theme="light"]) {
+  @media (prefers-color-scheme: dark) {
+    --canvas:#0A0E1A;
+    --surface:#131A2B;
+    --surface-alt:#1C2438;
+    --text:#E8ECF7;
+    --text-muted:#A2AAC2;
+    --text-faint:#737C96;
+    --on-primary:#0A1330;
+    --primary:#7B9BF0;
+    --primary-pressed:#6383DB;
+    --primary-soft:#1A2645;
+    --deep:#152252;
+    --deep-2:#0F1A40;
+    --on-deep:#E8ECF7;
+    --border:#232C44;
+    --border-strong:#33405F;
+    --gold:#E0B45C;
+    --gold-soft:#2A2417;
+    --danger:#F08379;
+    --danger-soft:#33191C;
+    --success:#5FCB8B;
+    --success-soft:#122A1D;
+    --shadow-card:0 5px 14px rgba(0,0,0,.35);
+    --shadow-raised:0 10px 22px rgba(0,0,0,.5);
+  }
+}
+/* Fallback for engines without native CSS nesting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas:#0A0E1A; --surface:#131A2B; --surface-alt:#1C2438;
+    --text:#E8ECF7; --text-muted:#A2AAC2; --text-faint:#737C96;
+    --on-primary:#0A1330; --primary:#7B9BF0; --primary-pressed:#6383DB;
+    --primary-soft:#1A2645; --deep:#152252; --deep-2:#0F1A40; --on-deep:#E8ECF7;
+    --border:#232C44; --border-strong:#33405F;
+    --gold:#E0B45C; --gold-soft:#2A2417;
+    --danger:#F08379; --danger-soft:#33191C;
+    --success:#5FCB8B; --success-soft:#122A1D;
+    --shadow-card:0 5px 14px rgba(0,0,0,.35);
+    --shadow-raised:0 10px 22px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"] {
+  --canvas:#0A0E1A; --surface:#131A2B; --surface-alt:#1C2438;
+  --text:#E8ECF7; --text-muted:#A2AAC2; --text-faint:#737C96;
+  --on-primary:#0A1330; --primary:#7B9BF0; --primary-pressed:#6383DB;
+  --primary-soft:#1A2645; --deep:#152252; --deep-2:#0F1A40; --on-deep:#E8ECF7;
+  --border:#232C44; --border-strong:#33405F;
+  --gold:#E0B45C; --gold-soft:#2A2417;
+  --danger:#F08379; --danger-soft:#33191C;
+  --success:#5FCB8B; --success-soft:#122A1D;
+  --shadow-card:0 5px 14px rgba(0,0,0,.35);
+  --shadow-raised:0 10px 22px rgba(0,0,0,.5);
+}
+
+* { box-sizing:border-box; }
+body {
+  background:var(--canvas);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4 { margin:0; text-wrap:balance; }
+p { margin:0; }
+button { font:inherit; color:inherit; }
+a { color:var(--primary); text-underline-offset:2px; }
+:focus-visible { outline:2px solid var(--primary); outline-offset:2px; border-radius:4px; }
+
+/* ---------------------------------------------------------------- app shell */
+.shell { max-width:760px; margin:0 auto; padding:0 16px 96px; }
+
+.topbar {
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--canvas) 88%, transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner {
+  max-width:760px; margin:0 auto; padding:10px 16px;
+  display:flex; align-items:center; gap:12px;
+}
+.brand { display:flex; align-items:center; gap:9px; margin-right:auto; min-width:0; }
+.brand-mark {
+  width:28px; height:28px; flex:none; border-radius:9px;
+  background:var(--deep); color:var(--on-deep);
+  display:grid; place-items:center;
+}
+.brand-mark svg { width:16px; height:16px; }
+.brand-name {
+  font-family:var(--serif); font-size:19px; font-weight:600; letter-spacing:-.01em;
+}
+.brand-sub {
+  font-size:12px; color:var(--text-faint); letter-spacing:.02em;
+  display:none;
+}
+@media (min-width:520px) { .brand-sub { display:inline; } }
+
+.urgent {
+  flex:none; border:1px solid var(--danger); background:var(--danger-soft);
+  color:var(--danger); font-weight:600; font-size:13px;
+  padding:7px 12px; border-radius:var(--r-pill); cursor:pointer;
+  display:flex; align-items:center; gap:6px;
+}
+.urgent:hover { background:var(--danger); color:var(--surface); }
+.themetoggle {
+  flex:none; width:34px; height:34px; border-radius:var(--r-pill);
+  border:1px solid var(--border); background:var(--surface);
+  color:var(--text-muted); cursor:pointer; display:grid; place-items:center;
+}
+.themetoggle:hover { border-color:var(--border-strong); color:var(--text); }
+.themetoggle svg { width:16px; height:16px; }
+
+.tabs {
+  max-width:760px; margin:0 auto; padding:0 16px 8px;
+  display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  flex:none; border:0; background:transparent; cursor:pointer;
+  padding:7px 13px; border-radius:var(--r-pill);
+  font-size:14px; font-weight:500; color:var(--text-muted);
+  display:flex; align-items:center; gap:7px; white-space:nowrap;
+}
+.tab:hover { background:var(--surface-alt); color:var(--text); }
+.tab[aria-selected="true"] { background:var(--primary); color:var(--on-primary); font-weight:600; }
+.tab svg { width:15px; height:15px; }
+@media (max-width:480px) {
+  .tab { padding:7px 10px; font-size:13.5px; gap:5px; }
+  .tab svg { width:14px; height:14px; }
+  .topbar-inner { gap:8px; }
+}
+
+.view { padding-top:20px; display:flex; flex-direction:column; gap:18px; }
+
+/* -------------------------------------------------------------- primitives */
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:18px 18px;
+}
+.card.flush { padding:0; overflow:hidden; }
+.eyebrow {
+  font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--text-faint);
+}
+.h-sec { font-family:var(--serif); font-size:23px; font-weight:600; letter-spacing:-.01em; }
+.h-card { font-family:var(--serif); font-size:19px; font-weight:600; }
+.muted { color:var(--text-muted); }
+.faint { color:var(--text-faint); }
+.small { font-size:14px; line-height:1.45; }
+.micro { font-size:12px; line-height:1.4; }
+.reading { font-family:var(--serif); font-size:17.5px; line-height:1.65; }
+.stack { display:flex; flex-direction:column; gap:10px; }
+.row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.spread { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.num { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.sechead { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:-4px; }
+
+.btn {
+  border:1px solid var(--primary); background:var(--primary); color:var(--on-primary);
+  font-weight:600; font-size:14.5px; padding:10px 16px; border-radius:var(--r-pill);
+  cursor:pointer; display:inline-flex; align-items:center; gap:8px; justify-content:center;
+}
+.btn:hover { background:var(--primary-pressed); border-color:var(--primary-pressed); }
+.btn.ghost { background:transparent; color:var(--primary); }
+.btn.ghost:hover { background:var(--primary-soft); color:var(--primary); }
+.btn.quiet {
+  background:var(--surface); border-color:var(--border-strong); color:var(--text);
+}
+.btn.quiet:hover { background:var(--surface-alt); border-color:var(--border-strong); }
+.btn.danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+.btn.small { font-size:13px; padding:7px 13px; }
+.btn.block { width:100%; }
+.btn svg { width:16px; height:16px; }
+
+input[type=text], input[type=date], input[type=tel], input[type=search], textarea, select {
+  font:inherit; color:var(--text); background:var(--surface-alt);
+  border:1px solid var(--border); border-radius:var(--r-md);
+  padding:10px 12px; width:100%;
+}
+textarea { resize:vertical; min-height:92px; line-height:1.55; }
+input::placeholder, textarea::placeholder { color:var(--text-faint); }
+
+.pill {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:12.5px; font-weight:600; padding:4px 10px; border-radius:var(--r-pill);
+  background:var(--surface-alt); color:var(--text-muted); border:1px solid var(--border);
+}
+.pill.gold { background:var(--gold-soft); color:var(--gold); border-color:transparent; }
+.pill.good { background:var(--success-soft); color:var(--success); border-color:transparent; }
+.pill.warn { background:var(--danger-soft); color:var(--danger); border-color:transparent; }
+
+.note {
+  border-left:3px solid var(--border-strong); padding-left:12px;
+  color:var(--text-muted); font-size:14px; line-height:1.5;
+}
+.note.warn { border-left-color:var(--danger); }
+
+/* ------------------------------------------------------------------- today */
+.hero {
+  background:linear-gradient(160deg, var(--deep) 0%, var(--deep-2) 100%);
+  color:var(--on-deep); border-radius:var(--r-xl); padding:26px 22px 22px;
+  box-shadow:var(--shadow-raised);
+}
+.hero-count { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.hero-num {
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:clamp(52px,15vw,68px); line-height:1; font-weight:600; letter-spacing:-.03em;
+}
+.hero-unit { font-size:16px; opacity:.75; font-weight:500; }
+.hero-break {
+  margin-top:14px; display:flex; gap:20px; flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.16); padding-top:14px;
+}
+.hero-stat { display:flex; flex-direction:column; gap:2px; }
+.hero-stat b { font-family:var(--mono); font-size:19px; font-weight:600; }
+.hero-stat span { font-size:12px; opacity:.72; letter-spacing:.04em; text-transform:uppercase; }
+.hero-eyebrow { font-size:12px; letter-spacing:.11em; text-transform:uppercase; opacity:.72; font-weight:600; }
+.hero .btn.quiet {
+  background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); color:var(--on-deep);
+}
+.hero .btn.quiet:hover { background:rgba(255,255,255,.24); }
+.hero input[type=date] {
+  background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3);
+  color:var(--on-deep); color-scheme:dark;
+}
+
+.mstone {
+  display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;
+}
+.mstone-bar { height:8px; border-radius:var(--r-pill); background:var(--surface-alt); overflow:hidden; }
+.mstone-fill { height:100%; background:var(--primary); border-radius:var(--r-pill); }
+
+.checkin-moods { display:flex; gap:6px; }
+.mood {
+  flex:1; border:1px solid var(--border); background:var(--surface-alt);
+  border-radius:var(--r-md); padding:9px 4px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:11.5px; color:var(--text-muted); font-weight:500;
+}
+.mood b { font-family:var(--mono); font-size:15px; color:var(--text); font-weight:600; }
+.mood[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:var(--on-primary); }
+.mood[aria-pressed="true"] b { color:var(--on-primary); }
+
+.toggle {
+  border:1px solid var(--border); background:var(--surface-alt); color:var(--text-muted);
+  border-radius:var(--r-pill); padding:8px 14px; cursor:pointer; font-size:14px; font-weight:500;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.toggle[aria-pressed="true"] { background:var(--success-soft); border-color:var(--success); color:var(--success); font-weight:600; }
+
+/* ------------------------------------------------------------------- steps */
+.steplist { display:flex; flex-direction:column; gap:1px; background:var(--border); }
+.steprow {
+  background:var(--surface); border:0; width:100%; text-align:left; cursor:pointer;
+  padding:14px 18px; display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center;
+}
+.steprow:hover { background:var(--surface-alt); }
+.stepnum {
+  width:34px; height:34px; border-radius:var(--r-md); flex:none;
+  display:grid; place-items:center; font-family:var(--mono); font-weight:600; font-size:15px;
+  background:var(--surface-alt); color:var(--text-muted); border:1px solid var(--border);
+}
+.steprow[data-state="part"] .stepnum { background:var(--primary-soft); color:var(--primary); border-color:transparent; }
+.steprow[data-state="done"] .stepnum { background:var(--primary); color:var(--on-primary); border-color:transparent; }
+.steprow h4 { font-family:var(--serif); font-size:17px; font-weight:600; }
+.steprow p { font-size:13px; color:var(--text-faint); }
+.chev { color:var(--text-faint); width:16px; height:16px; }
+
+.tracker { display:flex; gap:3px; }
+.tracker-seg {
+  flex:1; height:26px; border-radius:5px; background:var(--surface-alt);
+  border:1px solid var(--border); position:relative; overflow:hidden;
+  display:grid; place-items:center;
+  font-family:var(--mono); font-size:11px; font-weight:600; color:var(--text-faint);
+}
+.tracker-seg i {
+  position:absolute; inset:auto 0 0 0; display:block;
+  background:color-mix(in srgb, var(--primary) 42%, var(--surface-alt));
+}
+.tracker-seg span { position:relative; }
+.tracker-seg[data-full="1"] { background:var(--primary); border-color:var(--primary); }
+.tracker-seg[data-full="1"] span { color:var(--on-primary); }
+
+.worksheet { position:fixed; inset:0; z-index:60; display:none; }
+.worksheet[data-open="1"] { display:block; }
+.worksheet-scrim { position:absolute; inset:0; background:rgba(12,18,40,.55); }
+.worksheet-panel {
+  position:absolute; inset:auto 0 0 0; max-height:92vh; overflow-y:auto;
+  background:var(--canvas); border-radius:var(--r-xl) var(--r-xl) 0 0;
+  box-shadow:var(--shadow-raised); padding:0 0 40px;
+}
+.worksheet-head {
+  position:sticky; top:0; background:var(--canvas); z-index:2;
+  padding:18px 18px 12px; border-bottom:1px solid var(--border);
+}
+.worksheet-body { padding:18px; display:flex; flex-direction:column; gap:16px; max-width:720px; margin:0 auto; }
+@media (min-width:760px) {
+  .worksheet-panel { inset:24px auto auto 50%; transform:translateX(-50%); width:min(720px,92vw); max-height:calc(100vh - 48px); border-radius:var(--r-xl); }
+}
+.close-x {
+  border:1px solid var(--border); background:var(--surface); border-radius:var(--r-pill);
+  width:32px; height:32px; display:grid; place-items:center; cursor:pointer; color:var(--text-muted);
+}
+.prompt-hint { font-size:13px; color:var(--text-faint); font-style:italic; }
+input[type=text].own-q-title {
+  font-family:var(--serif); font-size:17px; font-weight:600;
+  padding:7px 11px; width:100%;
+}
+input[type=text].own-q-title:focus { border-color:var(--primary); }
+input[type=text].own-q-title::placeholder { font-weight:400; font-style:italic; }
+.own-q { border-left:2px solid var(--primary-soft); padding-left:14px; }
+.add-q { border-top:1px solid var(--border); padding-top:18px; }
+
+/* ---------------------------------------------------------- just for today --
+   This screen is a page to be read, not a form to be operated, so the reading
+   carries the weight and the date picker gets out of its way: a week of days by
+   default, the full month only when asked for. */
+.jft { display:flex; flex-direction:column; gap:16px; }
+
+.jft-masthead {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding-bottom:4px;
+}
+.jft-date { display:flex; align-items:center; gap:12px; min-width:0; }
+.jft-day {
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:48px; line-height:1; font-weight:600; letter-spacing:-.04em;
+  color:var(--primary);
+}
+.jft-md { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.jft-md b {
+  font-family:var(--serif); font-size:22px; font-weight:600; line-height:1.1;
+  letter-spacing:-.01em;
+}
+.jft-md span {
+  font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--text-faint);
+}
+
+.weekstrip { display:flex; align-items:center; gap:8px; }
+.weekdays { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; flex:1; min-width:0; }
+
+/* ---- a day square -------------------------------------------------------
+   Sequential, one hue: the mood bar runs light to dark on the app's own blue,
+   so five steps read as one scale rather than five categories. The number
+   always sits on a plain surface, never on the ramp, so contrast holds in
+   both themes. Gold is reserved for keytag milestones and for your own
+   writing — the two things that are yours rather than measured. */
+.mood-bar {
+  display:block; height:3px; border-radius:var(--r-pill);
+  background:color-mix(in srgb, var(--primary) 20%, var(--surface-alt));
+}
+.mood-bar[data-m="2"] { background:color-mix(in srgb, var(--primary) 38%, var(--surface-alt)); }
+.mood-bar[data-m="3"] { background:color-mix(in srgb, var(--primary) 56%, var(--surface-alt)); }
+.mood-bar[data-m="4"] { background:color-mix(in srgb, var(--primary) 76%, var(--surface-alt)); }
+.mood-bar[data-m="5"] { background:var(--primary); }
+.wrote-mark {
+  display:block; width:5px; height:5px; border-radius:1px;
+  background:var(--gold); transform:rotate(45deg);
+}
+
+.day {
+  position:relative; border:1px solid var(--border); background:var(--surface);
+  border-radius:var(--r-md); cursor:pointer; padding:8px 5px 14px;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  transition:transform .14s ease, border-color .14s ease;
+}
+.day:hover { border-color:var(--border-strong); transform:translateY(-1px); }
+.day-w { font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--text-faint); }
+.day-n {
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:16px; font-weight:600; line-height:1;
+}
+/* Inside your clean time the square is alive; outside it, it is just a date. */
+.day[data-clean="1"] { background:color-mix(in srgb, var(--primary) 7%, var(--surface)); }
+.day[data-ahead="1"] { background:var(--surface); }
+.day[data-ahead="1"] .day-n, .day[data-ahead="1"] .day-w { color:var(--text-faint); }
+.day[data-today="1"] { border-color:var(--primary); }
+.day[data-ms="1"] { border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); }
+.day[aria-pressed="true"] {
+  background:var(--primary); border-color:var(--primary);
+  box-shadow:var(--shadow-card); transform:translateY(-1px);
+}
+.day[aria-pressed="true"] .day-n, .day[aria-pressed="true"] .day-w { color:var(--on-primary); }
+.day[aria-pressed="true"] .mood-bar { background:color-mix(in srgb, var(--on-primary) 70%, transparent); }
+.day .mood-bar { position:absolute; left:22%; right:22%; bottom:6px; }
+.day .wrote-mark { position:absolute; top:5px; right:5px; }
+
+.linkish {
+  border:0; background:transparent; padding:0; cursor:pointer;
+  font-size:13.5px; font-weight:600; color:var(--primary);
+}
+.linkish:hover { text-decoration:underline; text-underline-offset:3px; }
+/* The hint has nowhere to go on a phone, and the dots explain themselves. */
+@media (max-width:520px) { .dot-key { display:none; } }
+
+.monthwrap {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); padding:14px;
+  animation:passage-in .24s ease-out both;
+}
+.cal-head, .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-head {
+  margin-bottom:6px; font-size:11px; font-weight:700; letter-spacing:.08em;
+  color:var(--text-faint); text-align:center; text-transform:uppercase;
+}
+.cal-cell {
+  position:relative; aspect-ratio:1; border:1px solid transparent; background:transparent;
+  border-radius:var(--r-sm); cursor:pointer; display:grid; place-items:center;
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:13.5px; font-weight:500; color:var(--text); padding:0;
+}
+.cal-cell:hover { background:var(--surface-alt); }
+.cal-blank { cursor:default; }
+.cal-cell[data-clean="1"] { background:color-mix(in srgb, var(--primary) 9%, var(--surface)); }
+.cal-cell[data-ahead="1"] { color:var(--text-faint); background:transparent; }
+.cal-cell[data-today="1"] { border-color:var(--primary); font-weight:700; }
+.cal-cell[data-ms="1"] { border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); }
+.cal-cell[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:var(--on-primary); font-weight:700; }
+.cal-cell[aria-pressed="true"] .mood-bar { background:color-mix(in srgb, var(--on-primary) 70%, transparent); }
+.cal-n { line-height:1; transform:translateY(-3px); }
+.cal-cell .mood-bar { position:absolute; left:24%; right:24%; bottom:5px; }
+.cal-cell .wrote-mark { position:absolute; top:4px; right:4px; width:4px; height:4px; }
+
+.cal-legend {
+  display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center;
+  margin-top:14px; padding-top:12px; border-top:1px solid var(--border);
+  font-size:11.5px; color:var(--text-faint);
+}
+.lg { display:inline-flex; align-items:center; gap:7px; }
+.lg-ramp { display:inline-flex; gap:2px; }
+.mood-bar[data-swatch="1"] { width:9px; height:9px; border-radius:2px; }
+.wrote-mark[data-swatch="1"] { width:6px; height:6px; }
+.lg-ms {
+  display:block; width:11px; height:11px; border-radius:3px;
+  border:1px solid var(--gold); box-shadow:inset 0 0 0 1px var(--gold);
+}
+.calnav {
+  width:34px; height:34px; flex:none; border-radius:var(--r-pill);
+  border:1px solid var(--border); background:var(--surface);
+  color:var(--text-muted); cursor:pointer; display:grid; place-items:center;
+}
+.calnav:hover { border-color:var(--border-strong); color:var(--text); }
+.calnav svg { width:16px; height:16px; }
+
+/* The reading itself. */
+.passage {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-xl); padding:26px 24px 22px;
+  box-shadow:var(--shadow-card);
+  animation:passage-in .3s ease-out both;
+}
+.passage-eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--text-faint);
+}
+.passage-title {
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em;
+  font-size:clamp(26px,6vw,33px); line-height:1.15; margin-top:8px;
+}
+.passage-body {
+  font-family:var(--serif); font-size:18px; line-height:1.68;
+  color:var(--text-muted); margin-top:16px; max-width:62ch;
+}
+.carry {
+  margin:22px 0 0; padding:18px 0 4px;
+  border-top:1px solid var(--border);
+  display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+}
+.carry figcaption {
+  font-size:11px; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--gold);
+}
+.carry blockquote {
+  margin:0; font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(19px,4.6vw,23px); line-height:1.4; letter-spacing:-.01em;
+  color:var(--primary); max-width:26ch; text-wrap:balance;
+}
+.passage-actions {
+  display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  margin-top:20px; padding-top:16px; border-top:1px solid var(--border);
+}
+
+.margin-note {
+  border-left:2px solid var(--border-strong); padding:2px 0 2px 16px;
+}
+.margin-note .entry-body { font-size:15.5px; color:var(--text-muted); }
+
+@keyframes passage-in {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* -------------------------------------------------------------- account -- */
+.unlockbar {
+  position:sticky; top:0; z-index:39; width:100%; border:0; cursor:pointer;
+  background:var(--gold-soft); color:var(--gold);
+  font-size:13.5px; font-weight:500; padding:10px 16px; text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.unlockbar:hover { filter:brightness(.97); }
+.unlockbar strong { text-decoration:underline; text-underline-offset:3px; }
+
+.field { display:flex; flex-direction:column; gap:6px; }
+.field span {
+  font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--text-faint);
+}
+.checkrow {
+  display:flex; align-items:flex-start; gap:10px;
+  font-size:14px; line-height:1.45; color:var(--text-muted); cursor:pointer;
+}
+.checkrow input { width:17px; height:17px; flex:none; margin-top:1px; accent-color:var(--primary); }
+.authmsg { font-size:14px; line-height:1.45; color:var(--text-muted); min-height:1px; }
+.authmsg[data-bad="1"] { color:var(--danger); font-weight:600; }
+
+/* The one string nobody can reissue, so it is set like it matters. */
+.rk {
+  font-family:var(--mono); font-size:clamp(15px,4.2vw,19px); font-weight:600;
+  letter-spacing:.06em; text-align:center; word-break:break-all;
+  background:var(--gold-soft); color:var(--gold);
+  border:1px dashed var(--gold); border-radius:var(--r-lg);
+  padding:18px 14px; line-height:1.7;
+}
+
+/* --------------------------------------------------------------- people -- */
+.person {
+  display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start;
+  border:1px solid var(--border); border-radius:var(--r-lg); padding:14px;
+  background:var(--surface);
+}
+.person-avatar {
+  width:40px; height:40px; border-radius:var(--r-pill); flex:none;
+  display:grid; place-items:center; font-weight:700; font-size:14px;
+  background:var(--primary-soft); color:var(--primary); letter-spacing:.02em;
+}
+.person-fields { display:grid; gap:8px; min-width:0; }
+.person-fields select { max-width:170px; }
+input[type=text].person-name { font-weight:600; }
+.person-actions {
+  grid-column:2; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+a.btn { text-decoration:none; }
+.person-actions .iconbtn { margin-left:auto; }
+@media (min-width:600px) {
+  .person { grid-template-columns:auto 1fr auto; align-items:center; }
+  .person-fields { grid-template-columns:1fr auto 1fr; align-items:center; }
+  .person-fields select { max-width:150px; }
+  .person-actions { grid-column:3; flex-wrap:nowrap; }
+  .person-actions .iconbtn { margin-left:0; }
+}
+.add-q .btn svg { width:15px; height:15px; }
+.saved-flag { font-size:12px; color:var(--success); font-weight:600; opacity:0; transition:opacity .2s; }
+.saved-flag[data-on="1"] { opacity:1; }
+
+/* ----------------------------------------------------------------- toolkit */
+.timer-ring { display:block; margin:0 auto; }
+.tool-card { display:grid; gap:12px; }
+.grounding-dots { display:flex; gap:6px; justify-content:center; }
+.gdot { width:8px; height:8px; border-radius:50%; background:var(--border-strong); }
+.gdot[data-on="1"] { background:var(--primary); }
+.gcount {
+  font-family:var(--mono); font-size:64px; font-weight:600; line-height:1;
+  color:var(--primary); text-align:center;
+}
+
+/* ----------------------------------------------------------------- journal */
+.entry {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:14px 16px; display:flex; flex-direction:column; gap:8px;
+}
+.entry-head { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.entry-body { font-family:var(--serif); font-size:16.5px; line-height:1.6; white-space:pre-wrap; }
+.iconbtn {
+  border:0; background:transparent; color:var(--text-faint); cursor:pointer;
+  width:28px; height:28px; display:grid; place-items:center; border-radius:var(--r-sm);
+}
+.iconbtn:hover { background:var(--surface-alt); color:var(--danger); }
+.iconbtn svg { width:15px; height:15px; }
+
+.moodchart { width:100%; height:auto; display:block; }
+.moodchart .bar { fill:var(--primary); }
+.moodchart .bar-last { fill:var(--primary); }
+.moodchart .base { stroke:var(--border-strong); stroke-width:1; }
+.moodchart text { font-family:var(--sans); font-size:10px; fill:var(--text-faint); }
+.moodchart .hit { fill:transparent; cursor:pointer; }
+.moodchart .hit:hover + .bar, .moodchart .hit:focus-visible + .bar { fill:var(--primary-pressed); }
+
+/* --------------------------------------------------------------- resources */
+.linklist { display:flex; flex-direction:column; }
+.linkrow {
+  display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center;
+  padding:13px 0; border-bottom:1px solid var(--border); text-decoration:none; color:inherit;
+}
+.linkrow:last-child { border-bottom:0; }
+.linkrow:hover h4 { color:var(--primary); }
+.linkrow h4 { font-size:15px; font-weight:600; }
+.linkrow p { font-size:13px; color:var(--text-muted); }
+.linkrow .go { color:var(--text-faint); width:16px; height:16px; }
+
+.helpline { border:1px solid var(--border); border-radius:var(--r-md); padding:13px 14px; display:grid; gap:7px; }
+.helpline.crisis { border-color:var(--danger); background:var(--danger-soft); }
+.helpline .tel {
+  font-family:var(--mono); font-size:20px; font-weight:600; letter-spacing:-.01em;
+  text-decoration:none; color:var(--primary);
+}
+.helpline.crisis .tel { color:var(--danger); }
+
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+[hidden] { display:none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M7.6 11H16.4"/><path d="M4 14a8 8 0 0 0 16 0"/></svg>
+      </span>
+      <span class="brand-name">Anchor</span>
+      <span class="brand-sub">a companion for 12-step recovery</span>
+    </div>
+    <button class="urgent" id="btn-urgent" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      I want to use
+    </button>
+    <button class="themetoggle" id="btn-account" type="button" title="Account" aria-label="Account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+    </button>
+    <button class="themetoggle" id="btn-theme" type="button" title="Switch light / dark" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-tab="today" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+    <button class="tab" role="tab" data-tab="steps" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 10h8M8 14h5"/></svg>Steps</button>
+    <button class="tab" role="tab" data-tab="daily" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Just for Today</button>
+    <button class="tab" role="tab" data-tab="toolkit" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>Toolkit</button>
+    <button class="tab" role="tab" data-tab="journal" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Journal</button>
+    <button class="tab" role="tab" data-tab="resources" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>Resources</button>
+  </div>
+</div>
+
+<main class="shell">
+  <section class="view" id="view-today" role="tabpanel"></section>
+  <section class="view" id="view-steps" role="tabpanel" hidden></section>
+  <section class="view" id="view-daily" role="tabpanel" hidden></section>
+  <section class="view" id="view-toolkit" role="tabpanel" hidden></section>
+  <section class="view" id="view-journal" role="tabpanel" hidden></section>
+  <section class="view" id="view-resources" role="tabpanel" hidden></section>
+</main>
+
+<div class="worksheet" id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="worksheet-scrim" data-authclose="1"></div>
+  <div class="worksheet-panel">
+    <div class="worksheet-head">
+      <div class="spread">
+        <div>
+          <div class="eyebrow" id="auth-eyebrow">Account</div>
+          <h2 class="h-sec" id="auth-title">Sign in</h2>
+        </div>
+        <button class="close-x" type="button" data-authclose="1" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="worksheet-body" id="auth-body"></div>
+  </div>
+</div>
+
+<div class="worksheet" id="worksheet" role="dialog" aria-modal="true" aria-labelledby="ws-title">
+  <div class="worksheet-scrim" data-close="1"></div>
+  <div class="worksheet-panel">
+    <div class="worksheet-head">
+      <div class="spread">
+        <div>
+          <div class="eyebrow" id="ws-eyebrow">Step</div>
+          <h2 class="h-sec" id="ws-title">Step</h2>
+        </div>
+        <button class="close-x" type="button" data-close="1" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="worksheet-body" id="ws-body"></div>
+  </div>
+</div>
+
+<script>
+/* ===========================================================================
+   CONTENT
+   ---------------------------------------------------------------------------
+   COPYRIGHT NOTE — READ BEFORE EDITING
+   The text of the Twelve Steps is copyrighted by the fellowships that publish
+   them, as is all of their literature (the Basic Text, Just for Today, A
+   Spiritual Principle a Day, It Works: How and Why, the Big Book, the Twelve
+   and Twelve). None of it is reproduced here and none of it should ever be
+   added to this file. "Narcotics Anonymous", "NA" and the NA service symbol
+   are trademarks of NA World Services, Inc.; "Alcoholics Anonymous" and "AA"
+   of A.A. World Services, Inc. This is an independent companion tool and is
+   not affiliated with, endorsed by, or produced by any fellowship.
+
+   The step handles, intros, questions and daily reflections below are ORIGINAL
+   writing, carried over from the Anchor app's src/lib/content/. The step's own
+   wording deliberately stays absent — each worksheet tells the reader to work
+   from their own literature, which is both legally clean and how step work is
+   meant to be done: with a sponsor and the book in front of you.
+   =========================================================================== */
+
+const STEPS = [
+  { number:1, theme:`Honesty`,
+    intro:`Step One is where the pretending stops. Not a performance of hitting bottom — just an honest inventory of what using has actually cost you.`,
+    prompts:[
+      {id:`s1-cost`, question:`What has using taken from you that you would want back?`, hint:`Relationships, money, health, time, work, trust, years. Be specific rather than dramatic.`},
+      {id:`s1-control`, question:`Write down a time you decided to control your use, and what actually happened.`},
+      {id:`s1-unmanageable`, question:`Which parts of your life had stopped being manageable, and how did that show up day to day?`, hint:`The small things often say more than the big ones. Unopened post. Cancelled plans.`},
+      {id:`s1-resistance`, question:`What part of admitting this still feels like giving something up?`}
+    ]},
+  { number:2, theme:`Hope`,
+    intro:`Step Two is about whether change is possible at all. It does not require you to believe anything in particular — only to stop insisting that nothing could help.`,
+    prompts:[
+      {id:`s2-evidence`, question:`Where have you already seen evidence that people recover?`, hint:`Someone in a meeting, someone in your family, someone you barely know.`},
+      {id:`s2-belief`, question:`What do you currently believe about your own chances, honestly?`},
+      {id:`s2-openness`, question:`What would it take for you to be open to help rather than braced against it?`},
+      {id:`s2-language`, question:`If the spiritual language of the programme is hard for you, what words would you use instead?`, hint:`Plenty of people work these steps without ever settling that question. You are allowed to.`}
+    ]},
+  { number:3, theme:`Willingness`,
+    intro:`Step Three turns hope into a decision. In practice it usually looks less like a revelation and more like taking suggestions you would previously have argued with.`,
+    prompts:[
+      {id:`s3-control`, question:`What are you still trying to control that keeps not working?`},
+      {id:`s3-suggestion`, question:`Name a suggestion you have been given and resisted. What is the resistance protecting?`},
+      {id:`s3-today`, question:`What would turning this over actually change about tomorrow morning?`, hint:`Keep it concrete. A phone call you make. A place you do not go.`}
+    ]},
+  { number:4, theme:`Inventory`,
+    intro:`Step Four is written, not thought about. Its purpose is not to convict you — it is to get the material out of your head and onto paper where it can be looked at.`,
+    prompts:[
+      {id:`s4-resentments`, question:`List your resentments. For each: what happened, and what of yours it touched.`, hint:`Pride, security, relationships, ambitions, self-worth. Take them one at a time.`},
+      {id:`s4-fears`, question:`List your fears. Which ones have been driving decisions without your permission?`},
+      {id:`s4-harm`, question:`Where have you harmed other people? Write it plainly, without the explanation.`, hint:`The explanations are usually what kept it going. Leave them out for now.`},
+      {id:`s4-patterns`, question:`Read back what you have written. What pattern repeats?`},
+      {id:`s4-assets`, question:`What is genuinely good in you that survived all of this?`, hint:`This is part of an honest inventory, not a consolation prize.`}
+    ]},
+  { number:5, theme:`Disclosure`,
+    intro:`Step Five is saying it out loud to another person. The relief usually comes from discovering that being fully known did not end the relationship.`,
+    prompts:[
+      {id:`s5-who`, question:`Who are you going to read this to, and when?`, hint:`A sponsor, usually. Put an actual date on it.`},
+      {id:`s5-withholding`, question:`What are you most tempted to leave out?`, hint:`That is generally the part that matters most.`},
+      {id:`s5-after`, question:`After you did it: what was different from what you expected?`}
+    ]},
+  { number:6, theme:`Readiness`,
+    intro:`Step Six is noticing that some of what you found in Step Four you are not actually ready to part with, and being honest about that instead of pretending otherwise.`,
+    prompts:[
+      {id:`s6-useful`, question:`Which of your defects has been useful to you? What does it get you?`},
+      {id:`s6-unready`, question:`Which one are you not ready to give up, and why not?`},
+      {id:`s6-cost`, question:`What is that one still costing the people around you?`}
+    ]},
+  { number:7, theme:`Humility`,
+    intro:`Step Seven is asking for the change rather than engineering it. Humility here means accurate, not small.`,
+    prompts:[
+      {id:`s7-ask`, question:`What are you asking to have changed, in your own words?`},
+      {id:`s7-humility`, question:`What does humility mean to you, separate from humiliation?`},
+      {id:`s7-practice`, question:`What is one thing you can practise this week instead of waiting to feel different?`}
+    ]},
+  { number:8, theme:`Accountability`,
+    intro:`Step Eight is a list and a willingness — nothing more. You are not making amends yet, so do not let the fear of Step Nine stop you writing the name down.`,
+    prompts:[
+      {id:`s8-list`, question:`Who did you harm? Write the list without editing it for difficulty.`},
+      {id:`s8-hardest`, question:`Whose name was hardest to write, and what is behind that?`},
+      {id:`s8-self`, question:`Are you on your own list? What would you owe yourself?`},
+      {id:`s8-unwilling`, question:`Who are you not willing to approach yet? Leave them here and come back.`}
+    ]},
+  { number:9, theme:`Amends`,
+    intro:`Step Nine is action, taken with guidance. The test of an amend is whether it helps the person you harmed — not whether it makes you feel forgiven.`,
+    prompts:[
+      {id:`s9-plan`, question:`Pick one person. What is the specific amend, and what have you agreed with your sponsor?`, hint:`Do not do this one alone. An unplanned amend can cause fresh harm.`},
+      {id:`s9-harmful`, question:`Where would a direct amend injure someone? What is the alternative?`},
+      {id:`s9-changed`, question:`What behaviour has to change for this amend to mean anything?`},
+      {id:`s9-outcome`, question:`After: what happened, and can you accept it if it was not what you hoped?`}
+    ]},
+  { number:10, theme:`Daily practice`,
+    intro:`Step Ten is Step Four at a survivable size, done often enough that nothing has time to build up.`,
+    prompts:[
+      {id:`s10-today`, question:`Where were you wrong today, and did you say so?`},
+      {id:`s10-pattern`, question:`What is the resentment you keep having to look at again?`},
+      {id:`s10-right`, question:`What did you do right today? Do not skip this one.`}
+    ]},
+  { number:11, theme:`Contact`,
+    intro:`Step Eleven is a practice, whatever you understand it to be pointed at. Consistency matters more here than sincerity.`,
+    prompts:[
+      {id:`s11-practice`, question:`What does your practice actually consist of? Be concrete.`, hint:`Sitting quietly. Reading. Walking. Prayer. Ten minutes counts.`},
+      {id:`s11-quiet`, question:`What happens when you sit still without a distraction?`},
+      {id:`s11-guidance`, question:`What decision are you currently trying to force? What would waiting look like?`}
+    ]},
+  { number:12, theme:`Carrying it`,
+    intro:`Step Twelve is what keeps the rest alive. Being useful to someone newer is not charity — it is maintenance.`,
+    prompts:[
+      {id:`s12-service`, question:`What service are you doing right now, however small?`, hint:`Making coffee, unlocking the room, answering the phone. It all counts.`},
+      {id:`s12-newcomer`, question:`What do you wish someone had said to you in your first week?`},
+      {id:`s12-practice`, question:`Where in your life outside meetings are these principles hardest to apply?`},
+      {id:`s12-story`, question:`What part of your story is most useful to someone else?`}
+    ]}
+];
+
+const STEP_LITERATURE_NOTE = `This app does not reproduce the Twelve Steps or any fellowship literature — that text is copyrighted by the fellowships. Read the step itself from your own book, then write the questions you are working here. Step work goes better with a sponsor than alone.`;
+
+/* ---------------------------------------------------------------------------
+   DAILY READINGS — one per calendar date, keyed "MM-DD".
+
+   COPYRIGHT NOTE — READ BEFORE EDITING
+   These are ORIGINAL, written for this app. NA's "Just for Today: Daily
+   Meditations for Recovering Addicts", "A Spiritual Principle a Day" and the
+   Basic Text are copyrighted by NA World Services and must never be pasted in
+   here, in whole or in part, however they were obtained — not typed in, not
+   lifted from a PDF, not fetched from na.org at runtime. If an entry below
+   ever reads like the book, it is wrong and should be rewritten.
+
+   Tone rules, so additions stay consistent:
+     - Observations, not commands from on high.
+     - No promises about outcomes. Nobody can make those.
+     - Spiritually neutral: a reader with no belief and a reader with a strong
+       one should both find it usable.
+     - Short. Someone reading this may have thirty seconds and a lot going on.
+
+   Dates with no entry yet fall back to the rotating REFLECTIONS set below, and
+   the screen says so rather than pretending. 29 February included.
+   --------------------------------------------------------------------------- */
+const DAILY = {
+  '10-01': { title: `A month you did not choose`, body: `The calendar turns over whether or not you are ready for it, and there is something useful in that. You do not have to feel like beginning for a beginning to have happened. The first of the month is as arbitrary as any other day, which is exactly why it works — you can use it, or wait for the next one.`, closing: `Start from here. Here is where you are.` },
+  '10-02': { title: `Renewing, not keeping`, body: `Faith, confidence, willingness — whatever you want to call the thing that got you this far — is not a possession you hold onto. It is closer to a subscription. It runs out quietly, usually without announcing itself, and it gets renewed by doing the same small things again today.`, closing: `Whatever you did yesterday that worked, do it again.` },
+  '10-03': { title: `The phone weighs nothing`, body: `It is four ounces and it is the heaviest thing in the room when you are deciding whether to use it. The weight is not in the object. It is in the belief that you will be a burden, that it is too late, that they have better things to do. All three are usually wrong, and the only way to find out is the one you are avoiding.`, closing: `Pick it up before you have decided what to say.` },
+  '10-04': { title: `Loved and understood are different`, body: `The people who love you may have no idea what this is like. The people who understand it may barely know you. Early on it is tempting to demand both from the same person and to be disappointed in everyone. You need both. You rarely get them in one place.`, closing: `Let each person give you the thing they actually have.` },
+  '10-05': { title: `The week in front of you`, body: `Five days is not a span you can control, and planning your recovery across it tends to produce a plan you abandon by Tuesday. What you can do is know which day this week is the dangerous one — the long meeting, the visit, the anniversary — and decide now what you will do differently on it.`, closing: `Name the hard day. Make one plan for it.` },
+  '10-06': { title: `What you are not looking at`, body: `There is usually one thing. An unopened envelope, a conversation, a number still in your phone. It stays small as long as you do not look, and it costs you something every day for the privilege. Most of the energy is in the avoiding, not in the thing.`, closing: `Open the envelope. It is almost never the worst version.` },
+  '10-07': { title: `Repair happens out of sight`, body: `Your liver, your sleep, your appetite, the chemistry that handles reward — all of it is being rebuilt on a timetable you cannot feel and did not set. Weeks of not feeling better is not evidence that nothing is working. It is what the middle of the work looks like from inside.`, closing: `Not feeling it yet is not the same as not happening.` },
+  '10-08': { title: `No is a complete answer`, body: `You will be invited to things that are not safe for you yet, by people with no bad intent. The instinct is to explain, and the explanation is where you talk yourself into going. A reason invites negotiation. A decision does not.`, closing: `"I can't make that one." Then stop talking.` },
+  '10-09': { title: `Money tells the truth`, body: `It is often the first honest record anyone keeps. Not because debt is shameful, but because the numbers do not do the thing your memory does, where the bad months get blurred and the good weeks get remembered. Looking at it is unpleasant for an hour and clarifying for a year.`, closing: `Look at one account today. Just look.` },
+  '10-10': { title: `Anger is information`, body: `It arrives with its own conviction and a ready list of who is to blame, and it is almost never about what it says it is about. That does not make it wrong. Somewhere underneath there is a real thing — a line crossed, a fear, something you want and will not ask for.`, closing: `Ask what is underneath it before you act on it.` },
+  '10-11': { title: `Boredom is withdrawal too`, body: `A life organised around a substance has a shape: anticipation, getting, using, recovering, repeat. Take it out and the hours are suddenly flat and unstructured, and that flatness can feel unbearable in a way that looks like nothing at all. It is not nothing. It is the shape leaving.`, closing: `Flat is not empty. Give it time to fill.` },
+  '10-12': { title: `The voice that says you are fine now`, body: `It arrives when things are going well, never when they are going badly, and it sounds entirely reasonable. That is the tell. It is not a sign of recovery — it is the oldest idea you have, wearing the clothes of your progress.`, closing: `Feeling fine is not evidence that you can.` },
+  '10-13': { title: `Sleep first`, body: `Almost every decision gets worse after midnight, and almost every crisis is smaller at nine in the morning. This is not a metaphor about perspective. It is a fact about a tired brain, which cannot weigh risk properly and does not know that about itself.`, closing: `If it is late, the answer is bed, not resolution.` },
+  '10-14': { title: `Ask the obvious question`, body: `Everybody in the room has wondered what a chairperson is, or what people mean by a home group, or whether you are allowed to cry. They wondered it silently and worked it out slowly. Asking out loud is faster and makes you the person who finally said it.`, closing: `Ask the thing you assume everyone else knows.` },
+  '10-15': { title: `Halfway`, body: `Half of this month has gone, and whatever you planned for it has partly happened and partly not. The temptation is to write off the remainder and restart on the first. Fifteen days is a long time. People get clean in less.`, closing: `The second half is not a consolation prize.` },
+  '10-16': { title: `When someone else goes out`, body: `It is frightening, and the fear usually arrives disguised as judgement — a theory about what they did wrong, and why you are different. The theory is there to make you safe. You are not safer than them because you understand their mistake.`, closing: `Be sad for them. Resist the explanation.` },
+  '10-17': { title: `Liked, or known`, body: `You can be very well liked by people who have never heard a true sentence from you, and it is a lonely position to hold. Being known costs more and is worth more. It also takes one person, not a room.`, closing: `Tell one person something slightly truer than usual.` },
+  '10-18': { title: `The same chair`, body: `Sitting where you sat last week, in a room you have been in before, among people whose names you are starting to get right — this is not a small thing. Most of what works in recovery is repetition that looks unremarkable from the outside.`, closing: `Go back to the same room. That is the method.` },
+  '10-19': { title: `Work is not the cure`, body: `It is steady, it is measurable, and it will happily take all the hours you used to spend using. For a while that feels like health. But a life rebuilt entirely out of work has the same shape as the old one, with a more respectable substance in the middle.`, closing: `Notice if you are using a good thing the old way.` },
+  '10-20': { title: `Guilt and shame are not the same`, body: `Guilt says you did something bad, and it points at an action you can do something about. Shame says you are something bad, and it points at nothing you can act on. One of them is useful. The other keeps you in the chair.`, closing: `Work out which one is talking.` },
+  '10-21': { title: `It gets dark earlier now`, body: `For some people the shortening days do something measurable — energy, mood, the sheer effort of the evening. It is worth knowing in advance rather than discovering it as evidence that you are failing. Light in the morning, people in the evening.`, closing: `Plan the evenings before you need to.` },
+  '10-22': { title: `An apology that is not coming`, body: `Some of the people who harmed you will never say so. Waiting for it hands them a say in when you are allowed to put it down. Letting go of the wait is not forgiveness, not agreement, and not forgetting — it is declining to keep the account open at your own expense.`, closing: `You can close it without them signing.` },
+  '10-23': { title: `The first one is never the problem`, body: `Nobody loses anything to the first drink or the first pill. They lose it to the twentieth, which the first one makes possible. This is why the argument is always about the first — it is the only one that can be defended, and it is the only one that matters.`, closing: `The decision happens long before the twentieth.` },
+  '10-24': { title: `An ordinary Saturday`, body: `Nothing happened today. No crisis, nobody to call, no particular triumph. The urge to find meaning in it is strong and mostly unnecessary. Ordinary days are not the gaps between the real ones. They are what you were trying to get back.`, closing: `This is the thing. Not a rehearsal for it.` },
+  '10-25': { title: `Make the coffee`, body: `Service has very little to do with being qualified. Unlocking the room, putting the chairs out, answering a phone — it works because it puts you somewhere at a fixed time with a small obligation to someone other than yourself. The humility is a side effect, not the point.`, closing: `Take on one small job nobody thanks you for.` },
+  '10-26': { title: `The holidays are coming`, body: `You can see them from here: the invitations, the family table, the colleague who keeps topping up glasses. The people who get through them well are rarely the ones with the strongest resolve. They are the ones who decided in October how they would leave early.`, closing: `Decide your exit now, while it is easy.` },
+  '10-27': { title: `Take your own advice`, body: `You have said something to someone in the last month that was exactly right, and you have not applied it to yourself. This is normal and a bit absurd. The things we can see clearly for other people are usually the things we are standing too close to.`, closing: `What did you tell someone recently? Do that.` },
+  '10-28': { title: `Rest is not a reward`, body: `It does not have to be earned by a productive week, and treating it as a prize is how people end up exhausted and resentful and looking for something to take the edge off. Rest is maintenance. You schedule maintenance before the thing breaks.`, closing: `Take an hour you have not justified.` },
+  '10-29': { title: `What you say to the new person`, body: `You will be asked, eventually, and the instinct is to summarise everything you have learned. The useful part is almost never the advice. It is the plain fact of you sitting there, a while further on, not making a performance of it.`, closing: `You do not have to be wise. Just be there.` },
+  '10-30': { title: `Things are allowed to end`, body: `Some friendships do not survive you getting clean, and some were only ever built on the using. Letting them go can feel like a loss you caused and a punishment you deserve. It is usually just the shape of a life that changed.`, closing: `Not every ending is a failure.` },
+  '10-31': { title: `A night built for this`, body: `Costumes, crowds, drinks pressed into your hand, and everyone agreeing to be a bit out of control. If you are going, go with a plan: who you arrive with, what is in your glass, when you leave, who you text on the way home. If you are not going, that is a complete decision and needs no story attached.`, closing: `Know your exit before you walk in.` }
+};
+
+const DAILY_PENDING_NOTE = `A reading has not been written for this date yet. This one is from the rotating set.`;
+
+const REFLECTIONS = [
+  {id:1,title:`The smallest unit that works`,body:`A day is not a modest goal. It is the only span you can actually see the whole of, and the only one you have any real control over. A year of recovery is not a year-long decision — it is a day-long decision, made again, by someone who keeps turning out to be you.`,closing:`Today is enough to be responsible for.`},
+  {id:2,title:`Cravings are weather`,body:`A craving arrives, builds, peaks and passes, whether or not you do anything about it. It feels like a command. It is closer to weather: real, sometimes severe, and not a message about who you are. You do not have to argue with it. You only have to still be here when it moves on.`,closing:`Wait it out. It has an ending built in.`},
+  {id:3,title:`Ask before you need to`,body:`The hardest phone call is the one you make at your worst, to someone you have not spoken to in weeks. The easy version is a text on an ordinary Tuesday when nothing is wrong. Keeping the line warm is not weakness; it is what makes the line usable later.`,closing:`Message someone today while things are fine.`},
+  {id:4,title:`Boring is a result`,body:`Early on, the quiet can feel like something has gone wrong. No crisis, no drama, nothing to manage. But a life with no emergencies in it is not empty — it is what people were describing when they said things get better. It takes a while to stop reading calm as danger.`,closing:`An uneventful day is a day that worked.`},
+  {id:5,title:`The first thought is not the plan`,body:`Nobody gets to choose what occurs to them. You will have the thought. What you do in the thirty seconds afterwards is the part that belongs to you, and thirty seconds is usually long enough to do something else instead.`,closing:`The thought is not a decision.`},
+  {id:6,title:`Tired, hungry, alone`,body:`A surprising share of what feels like a spiritual crisis at 11pm turns out to be low blood sugar and four hours of sleep. Check the physical things first. Not because feelings do not matter, but because they are much harder to read through exhaustion.`,closing:`Eat something. Sleep. Then decide how bad it is.`},
+  {id:7,title:`You are allowed to be new`,body:`Everyone in the room was new once, and most of them remember it more clearly than they remember last week. Not knowing the language, the format, or where to sit is not a failure of preparation. It is the correct condition for a first meeting.`,closing:`Being new is a stage, not a verdict.`},
+  {id:8,title:`Honesty is specific`,body:`"I have been struggling" can be true and still hide everything. "I looked up my old dealer's number on Thursday" is the sentence that actually gets you help. Vagueness is comfortable, and it is usually the last thing protecting the problem.`,closing:`Say the specific thing to one person.`},
+  {id:9,title:`The middle of the story`,body:`It is tempting to compare your worst week to someone else's best year, especially if they are the one talking. You are not seeing their whole record, and they are not seeing yours. Comparison is not a measurement — it is just a mood with numbers attached.`,closing:`Your only useful comparison is to yesterday.`},
+  {id:10,title:`What the counter is for`,body:`The number is not a score, and it does not make you better than someone with less. What it is good for is evidence: proof, in a form your worst mood cannot argue with, that you have already done the difficult thing many times over.`,closing:`It is a record, not a rank.`},
+  {id:11,title:`Resentment is expensive`,body:`Carrying it costs attention, sleep and patience — every day, at a rate you did not agree to. Letting go of one is not saying it was fine, or that they were right. It is declining to keep paying for something that already happened.`,closing:`Name the one that is costing you most.`},
+  {id:12,title:`Show up unfinished`,body:`Waiting until you are doing well enough to go back is a trap with no exit. Meetings are not a reward for having had a good week. Turning up at your least presentable is the version that counts, and the room knows the difference.`,closing:`Go as you are. That is the point.`},
+  {id:13,title:`Small repairs`,body:`You cannot fix five years in a weekend, and trying tends to end in giving up. But you can answer one message, pay back one loan, keep one arrangement. Trust is not restored by an announcement; it is restored by a boring pattern nobody has to be told about.`,closing:`Pick one small thing and finish it today.`},
+  {id:14,title:`The people who stayed`,body:`Somebody kept the door open. Maybe they were clumsy about it, maybe they said the wrong thing, and maybe you were not able to walk through it at the time. It is worth noticing who is still there — and worth saying so, out loud, while you can.`,closing:`Tell one person you noticed.`},
+  {id:15,title:`Halfway through a bad day`,body:`A day that started badly is not a write-off, and it does not have to be redeemed either. It can just continue. The idea that a ruined morning has to be finished off properly is one of the least examined thoughts most of us carry.`,closing:`You can start over at two in the afternoon.`},
+  {id:16,title:`Say the number out loud`,body:`There is a particular kind of shame in a low day count, and it keeps people quiet in the exact room built for it. The number is information. Somebody in there has been where you are and will be glad you spoke.`,closing:`Nobody in that room is counting against you.`},
+  {id:17,title:`Not every feeling needs handling`,body:`Some things want to be felt and then left alone. The instinct to fix, understand or resolve every uncomfortable state is often the same instinct that reached for something to change it. Sitting with it is a skill, and it does get easier.`,closing:`Let one feeling exist without doing anything about it.`},
+  {id:18,title:`Routine is not a personality`,body:`Sleeping and eating at roughly the same times is not a loss of spontaneity, though it can feel that way at first. It is scaffolding. You are not building a rigid life; you are building one that can take some weight before anything gives.`,closing:`Protect the boring parts of your schedule.`},
+  {id:19,title:`The story you tell about yourself`,body:`Most of us carry a summary, and it is usually harsher and older than the facts. Some of it was written by people who are no longer around, and it deserves re-reading rather than automatic belief.`,closing:`Ask whether the version in your head is current.`},
+  {id:20,title:`Relapse is not the end of the story`,body:`If it happens, the dangerous part is rarely the use itself — it is the silence afterwards, and the decision that everything before it has been cancelled. It has not. Time clean is not deleted by what came next, and the fastest route back is telling someone today.`,closing:`If you slipped, say so now rather than tomorrow.`},
+  {id:21,title:`Useful, not fixed`,body:`Waiting to be well before you help anyone is a long wait. Being fifteen days in and sitting next to someone on their first day is worth more than most advice, precisely because you have not forgotten anything yet.`,closing:`You have something to offer already.`},
+  {id:22,title:`Progress is not linear`,body:`Month four is often harder than month one. The novelty has gone, the applause has stopped, and the actual work has started. A dip is not a sign the whole thing is failing. It is a fairly ordinary shape for the middle to have.`,closing:`A hard stretch is not a reversal.`},
+  {id:23,title:`What you are actually afraid of`,body:`Fear usually names the wrong thing. "I cannot do this" is often "I do not want to be seen trying and failing." Getting one step closer to the real object makes it smaller, or at least makes it something you can talk about.`,closing:`Write down what you are really afraid of.`},
+  {id:24,title:`Gratitude without performance`,body:`A list you do not believe is worse than no list. But there is usually one true item available, even on a bad day, and it is often unimpressive — hot water, a working phone, someone who texted back. Small and real beats large and hollow.`,closing:`Find one true thing. It can be small.`},
+  {id:25,title:`The right amount of alone`,body:`Solitude and isolation feel identical from the inside and are completely different in effect. The tell is usually whether you are choosing it or defaulting to it, and whether you would answer the phone if it rang.`,closing:`Check whether today's quiet is chosen.`},
+  {id:26,title:`Old places, old people`,body:`Some routes home are not neutral. Neither are some contacts in your phone. Rearranging your life around avoiding them is not paranoia — it is removing a decision you would rather not have to keep making well.`,closing:`Change one route or delete one number.`},
+  {id:27,title:`Being wrong on purpose`,body:`Admitting a mistake early is far cheaper than defending it for a week. It also gets easier the more ordinary you make it. Most people respect it, and the ones who use it against you have told you something worth knowing.`,closing:`Say "I was wrong" once today, plainly.`},
+  {id:28,title:`The body keeps its own schedule`,body:`Sleep, appetite and energy often take months to settle, and they rarely settle in step with each other. Not feeling better yet is not evidence that this is not working. Some of the repair is happening on a timescale you cannot feel.`,closing:`Be patient with the physical part.`},
+  {id:29,title:`You are not the only difficult person`,body:`It is easy, in early recovery, to be handed the entire bill for every strained relationship. Some of it is genuinely yours. Some of it was always going to be complicated. Sorting which is which is what the written work is for.`,closing:`Take your share and no more than that.`},
+  {id:30,title:`Keep going after the milestone`,body:`The day after a keytag can be strangely flat. The thing you were counting toward has arrived and the day still has to be lived through. Milestones are markers, not destinations — which is why there is always another one on the list.`,closing:`Tomorrow is day one of the next stretch.`}
+];
+
+/* Keytag colours describe the physical tags handed out in meetings — members
+   recognise them at a glance. The notes are original wording. */
+const MILESTONES = [
+  {id:`day-1`,label:`First day`,short:`Day 1`,kind:`day`,n:1,color:`White`,note:`You showed up. Nothing else had to go right today.`},
+  {id:`day-7`,label:`One week`,short:`1 wk`,kind:`day`,n:7,note:`A week of decisions, not one decision. That is the whole trick.`},
+  {id:`day-14`,label:`Two weeks`,short:`2 wk`,kind:`day`,n:14,note:`The fog usually starts lifting around here. Be patient with your sleep.`},
+  {id:`day-30`,label:`30 days`,short:`30 d`,kind:`day`,n:30,color:`Orange`,note:`A month. Long enough that people notice, short enough to still feel new.`},
+  {id:`day-60`,label:`60 days`,short:`60 d`,kind:`day`,n:60,color:`Green`,note:`Two months. This is where routine starts doing the heavy lifting for you.`},
+  {id:`day-90`,label:`90 days`,short:`90 d`,kind:`day`,n:90,color:`Red`,note:`Ninety days. Worth telling someone who was there at the start.`},
+  {id:`month-6`,label:`6 months`,short:`6 mo`,kind:`month`,n:6,color:`Blue`,note:`Half a year. The version of you from six months ago could not picture this.`},
+  {id:`month-9`,label:`9 months`,short:`9 mo`,kind:`month`,n:9,color:`Yellow`,note:`Nine months. Keep the things that got you here — especially the boring ones.`},
+  {id:`year-1`,label:`1 year`,short:`1 yr`,kind:`year`,n:1,color:`Glow`,note:`One year clean. Every season, every holiday, every bad week — all of it, clean.`},
+  {id:`month-18`,label:`18 months`,short:`18 mo`,kind:`month`,n:18,color:`Grey`,note:`Eighteen months. Long enough to be someone else's proof it is possible.`}
+];
+
+/* Urge-timer cues, keyed to seconds elapsed. */
+const URGE_CUES = [
+  {at:0,   text:`You are here. That is the whole task for the next few minutes.`},
+  {at:30,  text:`Put your feet flat on the floor. Notice the weight of them.`},
+  {at:75,  text:`Where do you feel the craving in your body? Chest, stomach, hands, jaw?`},
+  {at:130, text:`Do not push it away. Just watch it, the way you would watch weather.`},
+  {at:190, text:`Has it changed at all since you started? Stronger, weaker, moved?`},
+  {at:260, text:`Breathe out for longer than you breathe in. Four in, six out.`},
+  {at:340, text:`Nothing has to be decided right now. You are only waiting.`},
+  {at:430, text:`This is the part that counts. Not willpower — just time passing.`},
+  {at:540, text:`If it has started to ease, notice that. It proves the thing passes.`},
+  {at:660, text:`Ten minutes. You have done the hard part of this before.`},
+  {at:800, text:`Consider ringing someone now, while you are on the other side of it.`},
+  {at:900, text:`Fifteen minutes. Most cravings have peaked and started down by here.`}
+];
+
+const GROUNDING = [
+  {n:5, sense:`see`,   instruction:`Name five things you can see.`,   hint:`Out loud if you can. Ordinary things count — a door handle, a crack in the ceiling.`},
+  {n:4, sense:`feel`,  instruction:`Name four things you can feel.`,  hint:`The chair against your back. Air on your hands. The floor under your feet.`},
+  {n:3, sense:`hear`,  instruction:`Name three things you can hear.`, hint:`Traffic, a fridge, your own breathing. Listen for the quietest one.`},
+  {n:2, sense:`smell`, instruction:`Name two things you can smell.`,  hint:`If you cannot find two, name two smells you like.`},
+  {n:1, sense:`taste`, instruction:`Name one thing you can taste.`,   hint:`Or take a sip of water and notice it.`}
+];
+
+const HALT = [
+  {letter:`H`, word:`Hungry`, ask:`When did you last eat a proper meal?`,  do:`Eat something before you decide how bad today is.`},
+  {letter:`A`, word:`Angry`,  ask:`What happened, and who is it actually about?`, do:`Say it to someone rather than sitting on it.`},
+  {letter:`L`, word:`Lonely`, ask:`Have you spoken to anyone today who knows you?`, do:`Send one message. It does not have to be about recovery.`},
+  {letter:`T`, word:`Tired`,  ask:`How much did you sleep, honestly?`, do:`Lie down. Most of this reads differently after sleep.`}
+];
+
+/* Verified against each operator's own site. Re-verify before relying on them:
+   numbers change. Sources recorded alongside each entry. */
+const HELPLINES = [
+  {country:`US`,countryName:`United States`,name:`988 Suicide & Crisis Lifeline`,phone:`988`,sms:`988`,url:`https://988lifeline.org/`,crisis:true,
+   description:`Free, 24/7, confidential. Covers suicide, mental health and substance use crises. Call or text.`,source:`988lifeline.org`},
+  {country:`US`,countryName:`United States`,name:`SAMHSA National Helpline`,phone:`1-800-662-4357`,url:`https://www.samhsa.gov/find-help/helplines/national-helpline`,crisis:false,
+   description:`Free, confidential, 24/7, 365 days a year. English and Spanish. Treatment referral and information — it finds local treatment and support groups. Not a counselling line.`,source:`samhsa.gov`},
+  {country:`CA`,countryName:`Canada`,name:`988 Suicide Crisis Helpline`,phone:`988`,sms:`988`,url:`https://988.ca/`,crisis:true,
+   description:`Free, 24/7, bilingual. Call or text from anywhere in Canada.`,source:`988.ca`},
+  {country:`GB`,countryName:`United Kingdom`,name:`Samaritans`,phone:`116 123`,url:`https://www.samaritans.org/`,crisis:true,
+   description:`Free, 24/7, confidential. For anything that is troubling you, however small.`,source:`samaritans.org`},
+  {country:`GB`,countryName:`United Kingdom`,name:`FRANK`,phone:`0300 123 6600`,sms:`82111`,url:`https://www.talktofrank.com/`,crisis:false,
+   description:`Confidential drugs advice, 24/7. Honest information without judgement.`,source:`talktofrank.com`},
+  {country:`AU`,countryName:`Australia`,name:`Lifeline`,phone:`13 11 14`,sms:`0477 13 11 14`,url:`https://www.lifeline.org.au/`,crisis:true,
+   description:`Free, 24/7 crisis support. Call, text or chat online.`,source:`lifeline.org.au`},
+  {country:`AU`,countryName:`Australia`,name:`National Alcohol and Other Drug Hotline`,phone:`1800 250 015`,url:`https://www.health.gov.au/our-work/drug-help`,crisis:false,
+   description:`Free counselling, advice and information. Connects you to the service in your state or territory.`,source:`health.gov.au`},
+  {country:`NZ`,countryName:`New Zealand`,name:`Need to Talk? 1737`,phone:`1737`,sms:`1737`,url:`https://1737.org.nz/`,crisis:true,
+   description:`Free, 24/7. Talk to a trained counsellor about anything.`,source:`1737.org.nz`},
+  {country:`NZ`,countryName:`New Zealand`,name:`Alcohol Drug Helpline`,phone:`0800 787 797`,sms:`8681`,url:`https://alcoholdrughelp.org.nz/`,crisis:false,
+   description:`Free, confidential, 24/7 chat with a trained counsellor about alcohol or drugs.`,source:`alcoholdrughelp.org.nz`}
+];
+const FIND_A_HELPLINE = `https://findahelpline.com/`;
+const EMERGENCY = {US:`911`,CA:`911`,GB:`999`,AU:`000`,NZ:`111`,IE:`112`,OTHER:`112`};
+
+const MEETING_LINKS = [
+  {name:`NA meeting search`, url:`https://www.na.org/meetingsearch/`,
+   note:`NA World Services' search. It routes you to the local service body that actually keeps the meeting list for your area.`},
+  {name:`Virtual NA meetings`, url:`https://virtual-na.org/`,
+   note:`Online and phone meetings around the clock, in many languages. Nothing to install and no travel.`},
+  {name:`Find AA near you`, url:`https://www.aa.org/find-aa`,
+   note:`A.A. World Services' directory of local intergroups and central offices, plus the Meeting Guide app.`},
+  {name:`SMART Recovery meetings`, url:`https://smartrecovery.org/meeting`,
+   note:`A secular, science-based alternative to the 12 steps. Free, online and in person. Useful if the spiritual language is a barrier.`},
+  {name:`In The Rooms`, url:`https://www.intherooms.com/`,
+   note:`A free online recovery community running live video meetings across many fellowships and approaches.`},
+  {name:`FindTreatment.gov`, url:`https://findtreatment.gov/`,
+   note:`The US government's confidential search for licensed treatment and detox facilities, filterable by payment and insurance.`}
+];
+
+const READING = [
+  {name:`Understanding alcohol use disorder`, url:`https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder`,
+   note:`NIAAA. What the disorder is, how it is diagnosed, and what treatments have evidence behind them.`},
+  {name:`Alcohol withdrawal`, url:`https://medlineplus.gov/ency/article/000764.htm`,
+   note:`MedlinePlus, from the US National Library of Medicine. Symptoms, timeline, and when withdrawal becomes a medical emergency.`},
+  {name:`Delirium tremens`, url:`https://medlineplus.gov/ency/article/000766.htm`,
+   note:`The severe form of alcohol withdrawal. Worth reading before you stop drinking, not after.`},
+  {name:`SAMHSA — find help`, url:`https://www.samhsa.gov/find-help`,
+   note:`Helplines, treatment locators and plain-language guides to what treatment involves.`}
+];
+</script>
+
+<script>
+/* ===========================================================================
+   APP
+   ---------------------------------------------------------------------------
+   Everything a person writes here stays in this browser (localStorage). There
+   is no account and no server. That is deliberate: a Step Four inventory is
+   not something to put on someone else's machine. The cost is that clearing
+   your browser clears the app, so Resources carries an export/import.
+   =========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------- civil dates --
+     A clean date is a calendar day: no time, no timezone. Subtracting
+     timestamps drifts by a day across DST and is the bug behind every
+     "my count is off by one" complaint. Work in {y,m,d} and convert with
+     Date.UTC, which is pure Gregorian arithmetic. Day 1 IS the clean date. */
+  const DAY = 86400000;
+  const todayCivil = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }; };
+  const dayNum = c => Math.floor(Date.UTC(c.y, c.m - 1, c.d) / DAY);
+  const daysBetween = (a, b) => dayNum(b) - dayNum(a);
+  const addDays = (c, n) => { const t = new Date(Date.UTC(c.y, c.m - 1, c.d + n)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+  const addMonths = (c, n) => {
+    const total = c.m - 1 + n, y = c.y + Math.floor(total / 12), m = ((total % 12) + 12) % 12 + 1;
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return { y, m, d: Math.min(c.d, last) };
+  };
+  const cmp = (a, b) => dayNum(a) - dayNum(b);
+  const iso = c => c.y + '-' + String(c.m).padStart(2, '0') + '-' + String(c.d).padStart(2, '0');
+  const fromISO = s => { const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return p ? { y: +p[1], m: +p[2], d: +p[3] } : null; };
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const longDate = c => c.d + ' ' + MONTHS[c.m - 1] + ' ' + c.y;
+  const dayOfYear = c => daysBetween({ y: c.y, m: 1, d: 1 }, c) + 1;
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const $ = sel => document.querySelector(sel);
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+  /* ------------------------------------------------------------- storage -- */
+  const KEY = 'anchor.v1';
+  const BLANK = { cleanDate: null, country: 'US', steps: {}, custom: {}, contacts: [], journal: [], checkins: {}, theme: null };
+  let S = load();
+  let storageWorks = true;
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return Object.assign({}, BLANK);
+      return Object.assign({}, BLANK, JSON.parse(raw));
+    } catch (e) { storageWorks = false; return Object.assign({}, BLANK); }
+  }
+  let saveTimer = null;
+  function save(now) {
+    clearTimeout(saveTimer);
+    const write = () => {
+      /* With an account the only copy written is the encrypted one. */
+      if (typeof signedIn === 'function' && signedIn()) { encryptVault().catch(() => {}); return; }
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageWorks = false; }
+    };
+    if (now) write(); else saveTimer = setTimeout(write, 400);
+  }
+
+  /* --------------------------------------------------------------- theme -- */
+  function applyTheme() {
+    if (S.theme === 'dark' || S.theme === 'light') document.documentElement.setAttribute('data-theme', S.theme);
+    else document.documentElement.removeAttribute('data-theme');
+  }
+  function nextTheme() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark'
+      || (!document.documentElement.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    S.theme = dark ? 'light' : 'dark'; applyTheme(); save(true);
+  }
+
+  /* ---------------------------------------------------------- clean time -- */
+  function cleanDate() { return S.cleanDate ? fromISO(S.cleanDate) : null; }
+  function cleanDays() { const c = cleanDate(); return c ? daysBetween(c, todayCivil()) + 1 : 0; }
+  function breakdown() {
+    const start = cleanDate(); if (!start) return null;
+    const today = todayCivil();
+    let months = 0;
+    while (cmp(addMonths(start, months + 1), today) <= 0) months += 1;
+    const years = Math.floor(months / 12);
+    const anchor = addMonths(start, months);
+    return { years, months: months % 12, days: daysBetween(anchor, today) };
+  }
+  function milestoneDate(start, m) {
+    if (m.kind === 'day') return addDays(start, m.n - 1);
+    if (m.kind === 'month') return addMonths(start, m.n);
+    return addMonths(start, m.n * 12);
+  }
+  function ladder(start, today) {
+    const yearsSoFar = Math.floor(daysBetween(start, today) / 365.2425);
+    const out = MILESTONES.slice();
+    for (let n = 2; n <= Math.max(2, yearsSoFar + 2); n += 1) {
+      out.push({ id: 'year-' + n, label: n + ' years', short: n + ' yr', kind: 'year', n, color: 'Black',
+        note: n + ' years clean. Still one day at a time — that never changes, and it is not supposed to.' });
+    }
+    return out.map(m => {
+      const date = milestoneDate(start, m);
+      return { m, date, reached: cmp(date, today) <= 0, daysUntil: daysBetween(today, date) };
+    }).sort((a, b) => dayNum(a.date) - dayNum(b.date));
+  }
+
+  /* ------------------------------------------------------------ step work -- */
+  const answered = id => !!(S.steps[id] && S.steps[id].trim().length);
+  /* A step's questions are the ones written for this app plus any the person
+     has added themselves. Sponsors set their own; a fixed list would mean
+     keeping half the work somewhere else. */
+  const customFor = n => (((S.custom && S.custom[n]) || [])).map(p => ({ id: p.id, question: p.question || '', own: true }));
+  /* Each step starts empty: you write the questions. STEPS still carries a set
+     of suggested ones — see steps.ts — but nothing is shown unless the person
+     adds it, so the worksheet is theirs and their sponsor's, not the app's. */
+  const promptsFor = step => customFor(step.number);
+  const allPromptIds = () => STEPS.flatMap(s => promptsFor(s).map(p => p.id));
+  function stepProgress(step) {
+    const all = promptsFor(step);
+    const done = all.filter(p => answered(p.id)).length;
+    return { done, total: all.length, frac: all.length ? done / all.length : 0 };
+  }
+  const totalAnswered = () => allPromptIds().filter(answered).length;
+
+  /* -------------------------------------------------------------- streak -- */
+  function streak() {
+    const today = todayCivil();
+    let n = 0, cur = today;
+    if (!S.checkins[iso(today)]) { cur = addDays(today, -1); if (!S.checkins[iso(cur)]) return 0; }
+    while (S.checkins[iso(cur)]) { n += 1; cur = addDays(cur, -1); }
+    return n;
+  }
+  const MOODS = [
+    { v: 1, label: 'Rough' }, { v: 2, label: 'Low' }, { v: 3, label: 'Level' },
+    { v: 4, label: 'Good' }, { v: 5, label: 'Strong' }
+  ];
+
+  /* ============================== VIEWS ==================================== */
+  const views = {};
+
+  /* ------------------------------------------------------------ TODAY ----- */
+  views.today = function () {
+    const start = cleanDate(), today = todayCivil();
+    const r = readingFor(today);
+    const parts = [];
+
+    /* Hero */
+    if (!start) {
+      parts.push(`<section class="hero">
+        <div class="hero-eyebrow">Clean time</div>
+        <h2 style="margin-top:8px;font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.01em">Start the count</h2>
+        <p style="margin-top:10px;opacity:.85;max-width:44ch">Set the day you stopped. Day 1 is that day itself, not the day after — the count here is calendar arithmetic, so it will not drift by a day when the clocks change.</p>
+        <div class="row" style="margin-top:14px">
+          <input type="date" id="clean-input" max="${iso(today)}" style="max-width:190px">
+          <button class="btn quiet" id="clean-set" type="button">Start counting</button>
+        </div>
+      </section>`);
+    } else {
+      const b = breakdown(), days = cleanDays(), l = ladder(start, today);
+      const last = l.filter(x => x.reached).pop();
+      const next = l.find(x => !x.reached);
+      const todayHit = l.find(x => x.daysUntil === 0 && x.reached);
+      parts.push(`<section class="hero">
+        <div class="spread">
+          <div class="hero-eyebrow">Clean since ${esc(longDate(start))}</div>
+          <button class="btn quiet small" id="clean-edit" type="button">Change</button>
+        </div>
+        <div class="hero-count" style="margin-top:10px">
+          <span class="hero-num">${days.toLocaleString()}</span>
+          <span class="hero-unit">${days === 1 ? 'day' : 'days'}</span>
+        </div>
+        <div class="hero-break">
+          <span class="hero-stat"><b>${b.years}</b><span>years</span></span>
+          <span class="hero-stat"><b>${b.months}</b><span>months</span></span>
+          <span class="hero-stat"><b>${b.days}</b><span>days</span></span>
+          <span class="hero-stat"><b>${streak()}</b><span>day check-in streak</span></span>
+        </div>
+      </section>`);
+
+      if (todayHit) {
+        parts.push(`<div class="card" style="background:var(--gold-soft);border-color:transparent">
+          <div class="row" style="gap:8px"><span class="pill gold">${esc(todayHit.m.label)} — today</span>
+          ${todayHit.m.color ? `<span class="pill gold">${esc(todayHit.m.color)} keytag</span>` : ''}</div>
+          <p class="reading" style="margin-top:10px;color:var(--gold)">${esc(todayHit.m.note)}</p>
+        </div>`);
+      }
+
+      if (next) {
+        const prevDay = last ? daysBetween(start, last.date) : 0;
+        const nextDay = daysBetween(start, next.date);
+        const pct = Math.max(0, Math.min(100, Math.round(((days - 1 - prevDay) / Math.max(1, nextDay - prevDay)) * 100)));
+        parts.push(`<div class="card">
+          <div class="spread" style="margin-bottom:12px">
+            <div><div class="eyebrow">Next milestone</div><h3 class="h-card" style="margin-top:2px">${esc(next.m.label)}</h3></div>
+            <div style="text-align:right">
+              <div class="num" style="font-size:19px;font-weight:600">${next.daysUntil}</div>
+              <div class="micro faint">${next.daysUntil === 1 ? 'day to go' : 'days to go'}</div>
+            </div>
+          </div>
+          <div class="mstone-bar"><div class="mstone-fill" style="width:${pct}%"></div></div>
+          <div class="spread micro faint" style="margin-top:7px">
+            <span>${last ? esc(last.m.label) + ' reached' : 'Day 1'}</span>
+            <span>${esc(longDate(next.date))}</span>
+          </div>
+          <details style="margin-top:14px">
+            <summary style="cursor:pointer;font-size:14px;font-weight:600;color:var(--primary)">All milestones</summary>
+            <div class="stack" style="margin-top:12px">
+              ${l.slice(0, 16).map(x => `<div class="spread small" style="padding:7px 0;border-bottom:1px solid var(--border)">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <span class="pill ${x.reached ? 'good' : ''}" style="min-width:62px;justify-content:center">${esc(x.m.short)}</span>
+                  <span style="${x.reached ? '' : 'color:var(--text-muted)'}">${esc(x.m.label)}${x.m.color ? ' · ' + esc(x.m.color) : ''}</span>
+                </span>
+                <span class="num micro faint">${esc(longDate(x.date))}</span>
+              </div>`).join('')}
+            </div>
+          </details>
+        </div>`);
+      }
+    }
+
+    /* Check-in */
+    const key = iso(today), ci = S.checkins[key] || {};
+    parts.push(`<div class="card">
+      <div class="spread" style="margin-bottom:12px">
+        <div><div class="eyebrow">Check-in</div><h3 class="h-card" style="margin-top:2px">How is today going?</h3></div>
+        ${S.checkins[key] ? '<span class="pill good">Saved</span>' : ''}
+      </div>
+      <div class="checkin-moods" role="group" aria-label="Mood">
+        ${MOODS.map(m => `<button type="button" class="mood" data-mood="${m.v}" aria-pressed="${ci.mood === m.v}"><b>${m.v}</b>${esc(m.label)}</button>`).join('')}
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="toggle" data-ci="craving" aria-pressed="${!!ci.craving}">Had a craving</button>
+        <button type="button" class="toggle" data-ci="meeting" aria-pressed="${!!ci.meeting}">Went to a meeting</button>
+        <button type="button" class="toggle" data-ci="reached" aria-pressed="${!!ci.reached}">Talked to someone</button>
+      </div>
+      <p class="micro faint" style="margin-top:12px">A craving is not a failure and ticking it is not a confession. It is data — it shows you when they cluster.</p>
+    </div>`);
+
+    /* Reflection */
+    parts.push(`<div class="card">
+      <div class="eyebrow">Reflection · ${esc(longDate(today))}</div>
+      <h3 class="h-sec" style="margin-top:6px">${esc(r.title)}</h3>
+      <p class="reading muted" style="margin-top:10px">${esc(r.body)}</p>
+      <p class="reading" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);color:var(--primary);font-style:italic">${esc(r.closing)}</p>
+      <div class="spread" style="margin-top:12px;gap:10px">
+        <p class="micro faint" style="flex:1">Written for this app. Not fellowship literature — for approved daily readings, use your own book.</p>
+        <button class="btn ghost small" type="button" data-goto="daily">Just for Today</button>
+      </div>
+    </div>`);
+
+    /* Step work at a glance */
+    const done = totalAnswered();
+    parts.push(`<div class="card">
+      <div class="spread" style="margin-bottom:12px">
+        <div><div class="eyebrow">Step work</div><h3 class="h-card" style="margin-top:2px">${countLabel()}</h3></div>
+        <button class="btn ghost small" type="button" data-goto="steps">Open steps</button>
+      </div>
+      ${trackerHTML()}
+    </div>`);
+
+    return parts.join('');
+  };
+
+  function countLabel() {
+    const total = allPromptIds().length;
+    return total ? totalAnswered() + ' of ' + total + ' questions written' : 'No questions yet';
+  }
+  const rowLabel = p => p.total ? p.done + ' of ' + plural(p.total, 'question', 'questions') + ' written' : 'No questions yet';
+
+  function trackerHTML() {
+    return `<div class="tracker" role="img" aria-label="Progress across the twelve steps">
+      ${STEPS.map(s => { const p = stepProgress(s); return `<span class="tracker-seg" data-full="${p.frac === 1 ? 1 : 0}" title="Step ${s.number} — ${p.done} of ${p.total}">
+        <i style="height:${Math.round(p.frac * 100)}%"></i><span>${s.number}</span></span>`; }).join('')}
+    </div>`;
+  }
+
+  /* ------------------------------------------------------------ STEPS ----- */
+  views.steps = function () {
+    return `<div class="card">
+      <div class="eyebrow">Daily step-work tracker</div>
+      <h2 class="h-sec" style="margin-top:4px">${countLabel()}</h2>
+      <p class="small muted" style="margin:10px 0 14px">Each step starts empty — open one and write the questions you are actually working, from your sponsor or your own book. A filled column is a step you have answered every question on. Nothing here is graded and nothing expires.</p>
+      ${trackerHTML()}
+    </div>
+    <div class="note warn">${esc(STEP_LITERATURE_NOTE)}</div>
+    <div class="card flush">
+      <div class="steplist">
+      ${STEPS.map(s => { const p = stepProgress(s); const state = p.frac === 1 ? 'done' : p.done ? 'part' : 'none';
+        return `<button class="steprow" type="button" data-step="${s.number}" data-state="${state}">
+          <span class="stepnum">${s.number}</span>
+          <span><h4>${esc(s.theme)}</h4><p>${rowLabel(p)}</p></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>`; }).join('')}
+      </div>
+    </div>`;
+  };
+
+  let openStepNumber = null;
+
+  function openStep(n) {
+    if (!STEPS.some(s => s.number === n)) return;
+    openStepNumber = n;
+    drawWorksheet();
+    $('#worksheet').setAttribute('data-open', '1');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function drawWorksheet(focusId) {
+    const step = STEPS.find(s => s.number === openStepNumber);
+    if (!step) return;
+    const own = customFor(step.number);
+    $('#ws-eyebrow').textContent = 'Step ' + step.number;
+    $('#ws-title').textContent = step.theme;
+    $('#ws-body').innerHTML = `
+      <p class="reading">${esc(step.intro)}</p>
+      <div class="note">${esc(STEP_LITERATURE_NOTE)}</div>
+      ${own.length ? own.map((p, i) => `<div class="stack own-q">
+        <div class="spread" style="align-items:baseline;gap:10px">
+          <span style="display:flex;align-items:baseline;gap:8px;flex:1;min-width:0">
+            <span class="h-card" style="font-size:17px;flex:none">${i + 1}.</span>
+            <input type="text" class="own-q-title" data-qtext="${esc(p.id)}" value="${esc(p.question)}"
+              placeholder="Type your question" aria-label="Question ${i + 1}">
+          </span>
+          <span class="row" style="gap:8px;flex:none">
+            <span class="saved-flag" data-flag="${esc(p.id)}">Saved</span>
+            <button class="iconbtn" type="button" data-qdel="${esc(p.id)}" aria-label="Remove question ${i + 1}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            </button>
+          </span>
+        </div>
+        <textarea id="p-${esc(p.id)}" data-prompt="${esc(p.id)}" placeholder="Write it out. Nobody else sees this."></textarea>
+      </div>`).join('')
+      : `<p class="reading muted">Nothing written for this step yet. Add the questions you are actually working — the ones your sponsor gave you, or the ones in your own book — and answer them here.</p>`}
+      <div class="add-q">
+        <button class="btn quiet block" id="add-question" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          ${own.length ? 'Add another question' : 'Add a question'}
+        </button>
+      </div>
+      <p class="micro faint">Saved on this device as you type. Step Five is where this gets read to another person — the writing is not the whole of it.</p>`;
+    promptsFor(step).forEach(p => { const el = document.getElementById('p-' + p.id); if (el) el.value = S.steps[p.id] || ''; });
+    if (focusId) {
+      const f = document.querySelector('[data-qtext="' + CSS.escape(focusId) + '"]');
+      if (f) { f.focus(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    }
+  }
+
+  function addQuestion() {
+    const step = STEPS.find(s => s.number === openStepNumber);
+    if (!step) return;
+    if (!S.custom) S.custom = {};
+    if (!S.custom[step.number]) S.custom[step.number] = [];
+    const id = 's' + step.number + '-own-' + Date.now().toString(36);
+    S.custom[step.number].push({ id, question: '', own: true });
+    save(true);
+    drawWorksheet(id);
+  }
+
+  function removeQuestion(id) {
+    const step = STEPS.find(s => s.number === openStepNumber);
+    if (!step || !S.custom || !S.custom[step.number]) return;
+    S.custom[step.number] = S.custom[step.number].filter(p => p.id !== id);
+    delete S.steps[id];
+    save(true);
+    drawWorksheet();
+  }
+  function closeStep() {
+    openStepNumber = null;
+    $('#worksheet').removeAttribute('data-open');
+    document.body.style.overflow = '';
+    render();
+  }
+
+  /* ---------------------------------------------------------- TOOLKIT ----- */
+  let urge = { t: 0, running: false, timer: null };
+  let ground = { i: -1 };
+
+  /* -------------------------------------------------------------- daily --
+     A calendar of daily readings, one per date.
+
+     COPYRIGHT — READ BEFORE EDITING
+     NA's "Just for Today: Daily Meditations for Recovering Addicts" and "A
+     Spiritual Principle a Day" are copyrighted by NA World Services ("Copyright
+     2026 NA World Services, Inc. All rights reserved."), as is the Basic Text
+     they quote. Their entries must never be pasted into REFLECTIONS or
+     anywhere else in this app, however they were obtained. What this screen
+     shows is Anchor's own original writing; the official reading is reached by
+     LINKING OUT to na.org, which is the one lawful way to put it in front of
+     someone. */
+  const OFFICIAL_DAILY_URL = 'https://na.org/daily-meditations/';
+
+  let calMonth = { y: todayCivil().y, m: todayCivil().m };
+  let calSelected = iso(todayCivil());
+  let calExpanded = false;
+
+  const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const mmdd = c => String(c.m).padStart(2, '0') + '-' + String(c.d).padStart(2, '0');
+
+  /* A date's own reading if one has been written, otherwise the rotating set —
+     and the screen says which, rather than passing one off as the other. */
+  function readingFor(c) {
+    const dated = DAILY[mmdd(c)];
+    if (dated) return { title: dated.title, body: dated.body, closing: dated.closing, dated: true };
+    const i = (dayOfYear(c) - 1) % REFLECTIONS.length;
+    const r = REFLECTIONS[i];
+    return { title: r.title, body: r.body, closing: r.closing, dated: false, index: i + 1 };
+  }
+  const writtenDays = () => Object.keys(DAILY).length;
+  const dayHasEntry = key => !!S.checkins[key] || S.journal.some(e => e.date === key);
+
+  views.daily = function () {
+    const today = todayCivil();
+    const sel = fromISO(calSelected) || today;
+    const r = readingFor(sel);
+    const isToday = iso(sel) === iso(today);
+    const future = cmp(sel, today) > 0;
+    const entries = S.journal.filter(e => e.date === iso(sel)).sort((a, b) => b.ts - a.ts);
+    const ci = S.checkins[iso(sel)];
+    const mood = ci && MOODS.find(m => m.v === ci.mood);
+
+    /* The week the selected day sits in, Monday first — like a meeting list.
+       Most of the time you want today, or the day you missed; a whole month
+       grid is a lot of furniture for that, so it waits behind a toggle. */
+    const dow = (new Date(Date.UTC(sel.y, sel.m - 1, sel.d)).getUTCDay() + 6) % 7;
+    const monday = addDays(sel, -dow);
+    const week = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+
+    /* Every square is a day, not a date. What it shows, in order of weight:
+       whether it falls inside your clean time, how that day went if you said,
+       whether you wrote anything, and whether a keytag landed on it. */
+    const start = cleanDate();
+    const milestoneOn = {};
+    if (start) ladder(start, today).forEach(x => { milestoneOn[iso(x.date)] = x.m; });
+
+    function dayState(c) {
+      const key = iso(c);
+      const ci2 = S.checkins[key];
+      const wrote = S.journal.some(e => e.date === key);
+      const clean = !!start && cmp(c, start) >= 0 && cmp(c, today) <= 0;
+      const ms = milestoneOn[key];
+      const bits = [longDate(c)];
+      if (clean) bits.push('day ' + (daysBetween(start, c) + 1) + ' clean');
+      if (ci2 && ci2.mood) bits.push((MOODS.find(m => m.v === ci2.mood) || {}).label);
+      if (ci2 && ci2.craving) bits.push('craving');
+      if (ci2 && ci2.meeting) bits.push('meeting');
+      if (wrote) bits.push('wrote');
+      if (ms) bits.push(ms.label + (ms.color ? ' — ' + ms.color + ' keytag' : ''));
+      return {
+        key, clean, wrote, ms,
+        mood: ci2 && ci2.mood ? ci2.mood : 0,
+        ahead: cmp(c, today) > 0,
+        isToday: key === iso(today),
+        label: bits.join(' · ')
+      };
+    }
+
+    const marks = st => `${st.mood ? `<span class="mood-bar" data-m="${st.mood}"></span>` : ''}
+      ${st.wrote ? '<span class="wrote-mark" aria-hidden="true"></span>' : ''}`;
+
+    const dayPill = (c, i) => {
+      const st = dayState(c);
+      return `<button class="day" type="button" data-day="${st.key}"
+        aria-pressed="${st.key === calSelected}"
+        data-today="${st.isToday ? 1 : 0}" data-ahead="${st.ahead ? 1 : 0}"
+        data-clean="${st.clean ? 1 : 0}" data-ms="${st.ms ? 1 : 0}"
+        title="${esc(st.label)}" aria-label="${esc(st.label)}">
+        <span class="day-w">${WEEKDAYS[i % 7]}</span>
+        <span class="day-n">${c.d}</span>
+        ${marks(st)}
+      </button>`;
+    };
+
+    /* Full month, only when asked for. */
+    let monthGrid = '';
+    if (calExpanded) {
+      const jsDow = new Date(Date.UTC(calMonth.y, calMonth.m - 1, 1)).getUTCDay();
+      const lead = (jsDow + 6) % 7;
+      const len = new Date(Date.UTC(calMonth.y, calMonth.m, 0)).getUTCDate();
+      const cells = [];
+      for (let i = 0; i < lead; i += 1) cells.push('<span class="cal-cell cal-blank" aria-hidden="true"></span>');
+      for (let d = 1; d <= len; d += 1) {
+        const st = dayState({ y: calMonth.y, m: calMonth.m, d });
+        cells.push(`<button class="cal-cell" type="button" data-day="${st.key}"
+          aria-pressed="${st.key === calSelected}"
+          data-today="${st.isToday ? 1 : 0}" data-ahead="${st.ahead ? 1 : 0}"
+          data-clean="${st.clean ? 1 : 0}" data-ms="${st.ms ? 1 : 0}"
+          title="${esc(st.label)}" aria-label="${esc(st.label)}">
+          <span class="cal-n">${d}</span>${marks(st)}
+        </button>`);
+      }
+      const days = Array.from({ length: len }, (_, i) => ({ y: calMonth.y, m: calMonth.m, d: i + 1 }));
+      const cleanDays = days.filter(c => start && cmp(c, start) >= 0 && cmp(c, today) <= 0).length;
+      const msDays = days.filter(c => milestoneOn[iso(c)]).length;
+      const written = days.filter(c => DAILY[mmdd(c)]).length;
+      const summary = [
+        cleanDays ? plural(cleanDays, 'day', 'days') + ' clean' : '',
+        msDays ? plural(msDays, 'milestone', 'milestones') : '',
+        written === len ? 'all ' + len + ' readings written' : written ? written + ' of ' + len + ' readings written' : ''
+      ].filter(Boolean).join(' \u00b7 ') || 'Nothing marked yet';
+      monthGrid = `<div class="monthwrap">
+        <div class="spread" style="margin-bottom:10px">
+          <div class="row" style="gap:6px;flex-wrap:nowrap">
+            <button class="calnav" type="button" data-cal="-1" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <strong style="font-family:var(--serif);font-size:17px;min-width:9.5ch;text-align:center">${esc(MONTHS[calMonth.m - 1])}</strong>
+            <button class="calnav" type="button" data-cal="1" aria-label="Next month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+          <span class="micro faint">${esc(summary)}</span>
+        </div>
+        <div class="cal-head">${WEEKDAYS.map(w => `<span aria-hidden="true">${w}</span>`).join('')}</div>
+        <div class="cal-grid">${cells.join('')}</div>
+        <div class="cal-legend">
+          <span class="lg"><span class="lg-ramp">${[1,2,3,4,5].map(m => `<i class="mood-bar" data-m="${m}" data-swatch="1"></i>`).join('')}</span>rough to strong</span>
+          <span class="lg"><i class="lg-ms"></i>milestone</span>
+          <span class="lg"><i class="wrote-mark" data-swatch="1"></i>wrote something</span>
+        </div>
+      </div>`;
+    }
+
+    return `<section class="jft" key="${esc(calSelected)}">
+      <header class="jft-masthead">
+        <div class="jft-date">
+          <span class="jft-day">${String(sel.d).padStart(2, '0')}</span>
+          <span class="jft-md">
+            <b>${esc(MONTHS[sel.m - 1])}</b>
+            <span>${sel.y} &middot; day ${dayOfYear(sel)}</span>
+          </span>
+        </div>
+        ${isToday ? '<span class="pill gold">Today</span>'
+          : `<button class="btn quiet small" type="button" data-cal="0">Back to today</button>`}
+      </header>
+
+      <div class="weekstrip">
+        <button class="calnav" type="button" data-week="-1" aria-label="Previous week">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="weekdays">${week.map(dayPill).join('')}</div>
+        <button class="calnav" type="button" data-week="1" aria-label="Next week">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:-4px">
+        <button class="linkish" type="button" id="cal-toggle" aria-expanded="${calExpanded ? 'true' : 'false'}">
+          ${calExpanded ? 'Hide the month' : 'Pick another day'}
+        </button>
+        <span class="micro faint dot-key">A dot marks a day you checked in or wrote</span>
+      </div>
+      ${monthGrid}
+
+      <article class="passage">
+        <p class="passage-eyebrow">${r.dated
+          ? esc(longDate(sel))
+          : `Reading ${r.index} of ${REFLECTIONS.length} &middot; no entry for this date yet`}</p>
+        <h2 class="passage-title">${esc(r.title)}</h2>
+        <p class="passage-body">${esc(r.body)}</p>
+        <figure class="carry">
+          <figcaption>Carry this today</figcaption>
+          <blockquote>${esc(r.closing)}</blockquote>
+        </figure>
+        ${future ? '<p class="micro faint" style="margin-top:4px">This day has not happened yet. Reading ahead is allowed.</p>' : ''}
+        ${r.dated ? '' : `<p class="micro faint" style="margin-top:4px">${esc(DAILY_PENDING_NOTE)}</p>`}
+        <div class="passage-actions">
+          <button class="btn quiet small" type="button" id="copy-reading">Copy</button>
+          <button class="btn quiet small" type="button" data-goto="journal">Write about this</button>
+        </div>
+      </article>
+
+      ${(entries.length || ci) ? `<aside class="margin-note">
+        <p class="eyebrow">What you recorded${isToday ? ' today' : ' that day'}</p>
+        ${ci ? `<div class="row" style="margin-top:8px">
+          ${mood ? `<span class="pill">${esc(mood.label)}</span>` : ''}
+          ${ci.craving ? '<span class="pill warn">Had a craving</span>' : ''}
+          ${ci.meeting ? '<span class="pill good">Went to a meeting</span>' : ''}
+          ${ci.reached ? '<span class="pill good">Talked to someone</span>' : ''}
+        </div>` : ''}
+        ${entries.length ? `<div class="stack" style="gap:10px;margin-top:12px">
+          ${entries.map(e => `<p class="entry-body">${esc(e.text)}</p>`).join('')}
+        </div>` : ''}
+      </aside>` : ''}
+
+      <div class="card">
+        <div class="eyebrow">The official reading</div>
+        <h3 class="h-card" style="margin-top:4px">This is not the NA book</h3>
+        <p class="small muted" style="margin:8px 0 14px">The reading above is Anchor's own writing. <em>Just for Today: Daily Meditations for Recovering Addicts</em> and <em>A Spiritual Principle a Day</em> are NA World Services' books, their text is copyrighted, and none of it appears in this app. NA publishes today's entry of both, free, on their own site &mdash; and the book itself is the version to own.</p>
+        ${isToday
+          ? `<a class="btn block" href="${OFFICIAL_DAILY_URL}" target="_blank" rel="noopener">Open today's reading on na.org</a>`
+          : `<p class="note">na.org publishes today's entry only. For ${esc(longDate(sel))}, turn to that date in your own copy.
+               <br><a href="${OFFICIAL_DAILY_URL}" target="_blank" rel="noopener">Open today's reading instead</a></p>`}
+      </div>
+    </section>`;
+  };
+
+  /* ------------------------------------------------------------- people --
+     The person's own list: sponsor, friends, family, a counsellor. Stored on
+     this device with everything else — never uploaded, never shared. Numbers
+     open the phone's own dialler, so nothing here places a call itself. */
+  const ROLES = ['Sponsor', 'Friend', 'Family', 'Counsellor', 'Home group', 'Other'];
+  const contacts = () => (Array.isArray(S.contacts) ? S.contacts : []).filter(c => (c.phone || '').trim());
+  const allContacts = () => (Array.isArray(S.contacts) ? S.contacts : []);
+  const dialable = p => String(p || '').replace(/[^\d+*#]/g, '');
+  const firstName = n => (String(n || '').trim().split(/\s+/)[0]) || 'them';
+  const initials = n => String(n || '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '·';
+
+  function peopleCard() {
+    const list = allContacts();
+    return `<div class="card" id="people">
+      <div class="eyebrow">Your people</div>
+      <h3 class="h-sec" style="margin-top:4px">Who you can call</h3>
+      <p class="small muted" style="margin:8px 0 14px">The hardest call is the one you make at your worst to someone you have not spoken to in weeks. Put them in now, while nothing is wrong.</p>
+      ${list.length ? `<div class="stack" style="gap:12px">${list.map(personRow).join('')}</div>`
+        : `<p class="reading muted">Nobody here yet. A sponsor, a friend from a meeting, a sister — anyone you would want to reach at 2am.</p>`}
+      <div class="add-q" style="margin-top:16px">
+        <button class="btn quiet block" id="add-contact" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          ${list.length ? 'Add someone else' : 'Add someone'}
+        </button>
+        <p class="micro faint" style="margin-top:8px">Saved on this device only. Nothing is uploaded and nobody is contacted until you tap Call.</p>
+      </div>
+    </div>`;
+  }
+
+  function personRow(c) {
+    const tel = dialable(c.phone);
+    return `<div class="person">
+      <span class="person-avatar" aria-hidden="true">${esc(initials(c.name))}</span>
+      <div class="person-fields">
+        <input type="text" class="person-name" data-cname="${esc(c.id)}" value="${esc(c.name || '')}" placeholder="Name" aria-label="Name">
+        <select data-crole="${esc(c.id)}" aria-label="Relationship">
+          ${ROLES.map(r => `<option${(c.role || 'Sponsor') === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}
+        </select>
+        <input type="tel" data-cphone="${esc(c.id)}" value="${esc(c.phone || '')}" placeholder="Phone number" aria-label="Phone number">
+      </div>
+      <div class="person-actions">
+        ${tel ? `<a class="btn small" href="tel:${esc(tel)}">Call</a>
+                 <a class="btn quiet small" href="sms:${esc(tel)}">Text</a>`
+               : `<span class="pill">Add a number</span>`}
+        <button class="iconbtn" type="button" data-cdel="${esc(c.id)}" aria-label="Remove ${esc(c.name || 'this contact')}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }
+
+  function addContact() {
+    if (!Array.isArray(S.contacts)) S.contacts = [];
+    const id = 'c' + Date.now().toString(36);
+    S.contacts.push({ id, name: '', role: 'Sponsor', phone: '' });
+    save(true); render();
+    const f = document.querySelector('[data-cname="' + CSS.escape(id) + '"]');
+    if (f) { f.focus(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+
+  function updateContact(id, field, value) {
+    const c = allContacts().find(x => x.id === id);
+    if (!c) return;
+    c[field] = value;
+    save();
+  }
+
+  views.toolkit = function () {
+    return `<div class="card" style="border-color:var(--danger)">
+      <div class="eyebrow" style="color:var(--danger)">Right now</div>
+      <h2 class="h-sec" style="margin-top:4px">Wait it out</h2>
+      <p class="small muted" style="margin:8px 0 16px">A craving arrives, builds, peaks and passes. You do not have to argue with it or win against it — you only have to still be here when it moves on. Most peak and start down inside fifteen minutes.</p>
+      <div style="display:grid;place-items:center;gap:14px">
+        ${ringHTML()}
+        <p class="reading" id="urge-cue" style="text-align:center;max-width:38ch;min-height:56px">${esc(cueFor(urge.t))}</p>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="urge-toggle" type="button">${urge.running ? 'Pause' : urge.t ? 'Resume' : 'Start the timer'}</button>
+          ${urge.t ? '<button class="btn quiet" id="urge-reset" type="button">Reset</button>' : ''}
+          ${contacts().length
+            ? `<a class="btn quiet" href="tel:${esc(dialable(contacts()[0].phone))}">Call ${esc(firstName(contacts()[0].name))}</a>`
+            : `<button class="btn quiet" type="button" data-scroll="people">Add someone to call</button>`}
+        </div>
+      </div>
+    </div>
+
+    ${peopleCard()}
+
+    <div class="card">
+      <div class="eyebrow">Grounding</div>
+      <h3 class="h-sec" style="margin-top:4px">5 · 4 · 3 · 2 · 1</h3>
+      <p class="small muted" style="margin:8px 0 14px">For when the panic is in your body rather than your thoughts. Work through the senses; it gives your attention somewhere ordinary to be.</p>
+      ${ground.i < 0
+        ? `<button class="btn block" id="ground-start" type="button">Start</button>`
+        : ground.i >= GROUNDING.length
+          ? `<div style="text-align:center;display:grid;gap:12px">
+               <p class="reading">That is all five. If it helped a little, that is what it does — a little, reliably.</p>
+               <div class="row" style="justify-content:center">
+                 <button class="btn quiet" id="ground-again" type="button">Again</button>
+                 <button class="btn ghost" type="button" data-goto="journal">Write it down</button>
+               </div>
+             </div>`
+          : `<div style="display:grid;gap:12px;text-align:center">
+               <div class="gcount">${GROUNDING[ground.i].n}</div>
+               <p class="h-card">${esc(GROUNDING[ground.i].instruction)}</p>
+               <p class="small faint">${esc(GROUNDING[ground.i].hint)}</p>
+               <div class="grounding-dots">${GROUNDING.map((_, i) => `<span class="gdot" data-on="${i <= ground.i ? 1 : 0}"></span>`).join('')}</div>
+               <button class="btn block" id="ground-next" type="button">${ground.i === GROUNDING.length - 1 ? 'Done' : 'Next'}</button>
+             </div>`}
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Before you decide anything</div>
+      <h3 class="h-sec" style="margin-top:4px">HALT</h3>
+      <p class="small muted" style="margin:8px 0 14px">A surprising share of what feels like a spiritual crisis at 11pm turns out to be low blood sugar and four hours of sleep. Rule out the physical first.</p>
+      <div class="stack">
+        ${HALT.map(h => `<div style="display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span class="stepnum" style="width:34px">${h.letter}</span>
+          <span><h4 class="h-card" style="font-size:16px">${esc(h.word)}</h4>
+            <p class="small muted" style="margin-top:2px">${esc(h.ask)}</p>
+            <p class="small" style="margin-top:4px;color:var(--primary)">${esc(h.do)}</p></span>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Two more that work</div>
+      <div class="stack" style="margin-top:10px">
+        <div><h4 class="h-card" style="font-size:16px">Play the tape through</h4>
+          <p class="small muted" style="margin-top:4px">The craving shows you the first ten minutes. Make yourself watch the rest of it — the next morning, the phone call you would have to make, what you would have to hide and from whom. The first ten minutes were never the whole tape.</p></div>
+        <div style="padding-top:10px;border-top:1px solid var(--border)"><h4 class="h-card" style="font-size:16px">Four in, six out</h4>
+          <p class="small muted" style="margin-top:4px">Breathe in for four, out for six, for two minutes. A longer out-breath is the one lever you have on your own nervous system that works from the outside in.</p></div>
+      </div>
+    </div>`;
+  };
+
+  function cueFor(t) {
+    let cue = URGE_CUES[0];
+    for (const c of URGE_CUES) if (t >= c.at) cue = c;
+    return cue.text;
+  }
+  function ringHTML() {
+    const total = 900, frac = Math.min(1, urge.t / total), R = 78, C = 2 * Math.PI * R;
+    const mm = String(Math.floor(urge.t / 60)).padStart(2, '0'), ss = String(urge.t % 60).padStart(2, '0');
+    return `<svg class="timer-ring" width="196" height="196" viewBox="0 0 196 196" role="img" aria-label="Elapsed ${mm} minutes ${ss} seconds of fifteen">
+      <circle cx="98" cy="98" r="${R}" fill="none" stroke="var(--surface-alt)" stroke-width="10"/>
+      <circle cx="98" cy="98" r="${R}" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}" transform="rotate(-90 98 98)"/>
+      <text x="98" y="96" text-anchor="middle" fill="var(--text)" style="font-family:var(--mono);font-size:38px;font-weight:600">${mm}:${ss}</text>
+      <text x="98" y="120" text-anchor="middle" fill="var(--text-faint)" style="font-family:var(--sans);font-size:12px;letter-spacing:.08em">OF 15:00</text>
+    </svg>`;
+  }
+  function tickUrge() {
+    urge.t += 1;
+    const svgWrap = $('#view-toolkit .timer-ring');
+    if (svgWrap) svgWrap.outerHTML = ringHTML();
+    const cue = $('#urge-cue');
+    if (cue) cue.textContent = cueFor(urge.t);
+    if (urge.t >= 900) stopUrge();
+  }
+  function stopUrge() { urge.running = false; clearInterval(urge.timer); urge.timer = null; }
+
+  /* ---------------------------------------------------------- JOURNAL ----- */
+  let journalQuery = '';
+  views.journal = function () {
+    const q = journalQuery.trim().toLowerCase();
+    const list = S.journal.slice().sort((a, b) => b.ts - a.ts)
+      .filter(e => !q || (e.text || '').toLowerCase().includes(q) || (e.tags || []).join(' ').toLowerCase().includes(q));
+    return `<div class="card">
+      <div class="eyebrow">New entry</div>
+      <h2 class="h-sec" style="margin-top:4px;margin-bottom:12px">What happened today?</h2>
+      <textarea id="j-text" placeholder="No structure required. What happened, what you nearly did, what you did instead."></textarea>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="j-tags" placeholder="Tags — meeting, sponsor, craving, family" style="flex:1;min-width:200px">
+        <button class="btn" id="j-save" type="button">Save entry</button>
+      </div>
+    </div>
+    ${moodCard()}
+    <div class="sechead">
+      <h2 class="h-sec">${plural(S.journal.length, 'entry', 'entries')}</h2>
+      ${S.journal.length > 3 ? `<input type="search" id="j-search" placeholder="Search" value="${esc(journalQuery)}" style="max-width:180px">` : ''}
+    </div>
+    ${list.length ? `<div class="stack" style="gap:12px">${list.map(entryHTML).join('')}</div>`
+      : `<div class="card"><p class="reading muted">${S.journal.length ? 'Nothing matches that search.' : 'Nothing here yet. The entries most worth having later are usually the ones written on a bad evening, not a good one.'}</p></div>`}`;
+  };
+
+  function entryHTML(e) {
+    const c = fromISO(e.date) || todayCivil();
+    const mood = MOODS.find(m => m.v === e.mood);
+    return `<article class="entry">
+      <div class="entry-head">
+        <span class="row" style="gap:8px">
+          <span class="num micro faint">${esc(longDate(c))}</span>
+          ${mood ? `<span class="pill">${esc(mood.label)}</span>` : ''}
+          ${(e.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+        </span>
+        <button class="iconbtn" type="button" data-del="${esc(e.id)}" aria-label="Delete this entry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+        </button>
+      </div>
+      <p class="entry-body">${esc(e.text)}</p>
+    </article>`;
+  }
+
+  /* Mood over the last 30 check-ins. One series, one hue — the blue that
+     carries every other action here — so no legend is needed: the title names
+     it. Values run 1 (rough) to 5 (strong). */
+  function moodCard() {
+    const days = [];
+    const today = todayCivil();
+    for (let i = 29; i >= 0; i -= 1) { const d = addDays(today, -i); const ci = S.checkins[iso(d)]; if (ci && ci.mood) days.push({ d, mood: ci.mood, craving: !!ci.craving }); }
+    if (days.length < 3) return '';
+    const W = 600, H = 74, pad = 16, bw = Math.min(14, (W - pad * 2) / days.length - 2);
+    const step = (W - pad * 2) / days.length;
+    const bars = days.map((p, i) => {
+      const h = ((p.mood - 0.5) / 5) * (H - 22);
+      const x = pad + i * step + (step - bw) / 2, y = H - 12 - h;
+      return `<rect class="hit" x="${x - 2}" y="0" width="${bw + 4}" height="${H}"><title>${esc(longDate(p.d))} — ${esc((MOODS.find(m => m.v === p.mood) || {}).label)}${p.craving ? ', craving' : ''}</title></rect>
+        <rect class="bar" x="${x}" y="${y}" width="${bw}" height="${h}" rx="3"></rect>`;
+    }).join('');
+    const lastMood = MOODS.find(m => m.v === days[days.length - 1].mood);
+    return `<div class="card">
+      <div class="spread" style="margin-bottom:6px">
+        <div><div class="eyebrow">Mood, last 30 days</div>
+        <p class="small muted" style="margin-top:4px">${plural(days.length, 'check-in', 'check-ins')} · latest: ${esc(lastMood ? lastMood.label : '')}</p></div>
+        <span class="pill">${plural(days.filter(d => d.craving).length, 'craving day', 'craving days')}</span>
+      </div>
+      <svg class="moodchart" viewBox="0 0 ${W} ${H}" role="img"
+        aria-label="Mood from recent check-ins, on a scale of one to five">
+        <line class="base" x1="${pad}" y1="${H - 12}" x2="${W - pad}" y2="${H - 12}"></line>
+        ${bars}
+      </svg>
+      <p class="micro faint" style="margin-top:4px">Rough (1) at the bottom, strong (5) at the top. Only days you checked in appear.</p>
+    </div>`;
+  }
+
+  /* -------------------------------------------------------- RESOURCES ----- */
+  views.resources = function () {
+    const c = S.country || 'US';
+    const lines = HELPLINES.filter(h => h.country === c).sort((a, b) => Number(b.crisis) - Number(a.crisis));
+    const countries = [...new Set(HELPLINES.map(h => h.country))].map(code => ({ code, name: (HELPLINES.find(h => h.country === code) || {}).countryName }));
+    return `<div class="card" style="border-color:var(--danger)">
+      <div class="spread" style="margin-bottom:12px">
+        <div><div class="eyebrow" style="color:var(--danger)">If you are in danger right now</div>
+          <h2 class="h-sec" style="margin-top:4px">Emergency: ${esc(EMERGENCY[c] || EMERGENCY.OTHER)}</h2></div>
+        <select id="country" style="max-width:170px" aria-label="Country">
+          ${countries.map(x => `<option value="${x.code}"${x.code === c ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="stack">
+        ${lines.map(h => `<div class="helpline${h.crisis ? ' crisis' : ''}">
+          <div class="spread"><h4 style="font-size:15px;font-weight:600">${esc(h.name)}</h4>${h.crisis ? '<span class="pill warn">Crisis</span>' : ''}</div>
+          <a class="tel" href="tel:${esc((h.phone || '').replace(/[^\d+*#]/g, ''))}">${esc(h.phone)}</a>
+          ${h.sms ? `<p class="micro faint">Text ${esc(h.sms)}</p>` : ''}
+          <p class="small muted">${esc(h.description)}</p>
+          <p class="micro faint">Verified against ${esc(h.source)}</p>
+        </div>`).join('')}
+      </div>
+      <p class="small muted" style="margin-top:12px">Somewhere else? <a href="${FIND_A_HELPLINE}" target="_blank" rel="noopener">Find a Helpline</a> lists verified services in over 130 countries.</p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" style="color:var(--danger)">Read this before you stop drinking</div>
+      <h3 class="h-sec" style="margin-top:4px">Alcohol withdrawal can be dangerous</h3>
+      <p class="small muted" style="margin-top:10px">If you have been drinking heavily and daily, stopping suddenly on your own is not simply hard — it can be life-threatening. Symptoms usually start within 8 hours of the last drink and peak between 24 and 72 hours.</p>
+      <p class="small" style="margin-top:10px;color:var(--danger);font-weight:600">Get emergency medical help for seizures, fever, severe confusion, hallucinations, or an irregular heartbeat.</p>
+      <p class="small muted" style="margin-top:10px">Talk to a doctor before you stop, or ask a helpline about medically supervised detox. Withdrawal from benzodiazepines carries the same risk. This is not true of every substance, and it is not a reason to keep drinking — it is a reason to have someone qualified with you.</p>
+      <p class="micro faint" style="margin-top:10px">Source: MedlinePlus, US National Library of Medicine.</p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Find a meeting</div>
+      <div class="linklist" style="margin-top:6px">
+        ${MEETING_LINKS.map(linkRow).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Worth reading</div>
+      <div class="linklist" style="margin-top:6px">${READING.map(linkRow).join('')}</div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Account</div>
+      ${account
+        ? `<h3 class="h-card" style="margin-top:4px">${signedIn() ? 'Signed in' : 'Locked'}</h3>
+           <p class="small muted" style="margin-top:8px">${esc(account.email)}${account.updated ? ' &middot; last saved ' + esc(new Date(account.updated).toLocaleString()) : ''}</p>
+           <p class="small muted" style="margin-top:8px">Everything you write is encrypted on this device with your password before it is stored. Sync is not switched on yet, so nothing has been uploaded.</p>
+           <div class="row" style="margin-top:14px">
+             ${signedIn()
+               ? '<button class="btn quiet" id="acct-lock" type="button">Lock</button>'
+               : '<button class="btn" id="acct-unlock" type="button">Unlock</button>'}
+             <button class="btn quiet" id="acct-forget" type="button" style="color:var(--danger);border-color:var(--danger)">Remove account</button>
+           </div>`
+        : `<h3 class="h-card" style="margin-top:4px">No account on this device</h3>
+           <p class="small muted" style="margin-top:8px">You do not need one &mdash; everything works and is saved here as it is. An account encrypts what you write with a password of your own, and is what will let you pick this up on another device once sync is switched on.</p>
+           <div class="row" style="margin-top:14px">
+             <button class="btn" id="acct-create" type="button">Create an account</button>
+           </div>`}
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Your data</div>
+      <h3 class="h-card" style="margin-top:4px">Everything you write stays in this browser</h3>
+      <p class="small muted" style="margin-top:8px">No account, no server, nothing sent anywhere. Nobody else — including whoever shared this page with you — can read your step work or your journal. The cost is that clearing your browser data erases it, so keep a backup.</p>
+      ${storageWorks ? '' : '<p class="small" style="margin-top:8px;color:var(--danger);font-weight:600">This browser is blocking local storage, so nothing will be kept after you close the page. Private-browsing windows often do this.</p>'}
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="data-export" type="button">Export a backup</button>
+        <button class="btn quiet" id="data-import" type="button">Restore from a backup</button>
+        <button class="btn quiet" id="data-wipe" type="button" style="color:var(--danger);border-color:var(--danger)">Erase everything</button>
+      </div>
+      <div id="data-io" style="margin-top:14px" hidden></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">About</div>
+      <p class="small muted" style="margin-top:8px">Anchor is an independent companion tool. It is not affiliated with, endorsed by, or produced by Narcotics Anonymous World Services, Alcoholics Anonymous, or any other fellowship, and it does not reproduce their literature — the Twelve Steps, the Basic Text, Just for Today and the rest are copyrighted by the organisations that publish them. The step questions and daily reflections here are original writing.</p>
+      <p class="small muted" style="margin-top:8px">It is also not medical treatment or a crisis service. If you are in danger, use the numbers at the top of this page.</p>
+    </div>`;
+  };
+
+  function linkRow(l) {
+    return `<a class="linkrow" href="${esc(l.url)}" target="_blank" rel="noopener">
+      <span><h4>${esc(l.name)}</h4><p>${esc(l.note)}</p></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>`;
+  }
+
+  /* ============================== SHELL =================================== */
+  let tab = 'today';
+  function render() {
+    ['today', 'steps', 'daily', 'toolkit', 'journal', 'resources'].forEach(t => {
+      const el = document.getElementById('view-' + t);
+      if (t === tab) { el.innerHTML = views[t](); el.hidden = false; } else { el.hidden = true; el.innerHTML = ''; }
+    });
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  }
+  function go(t) { if (tab !== t) { tab = t; render(); window.scrollTo({ top: 0, behavior: 'instant' }); } }
+
+  /* --------------------------------------------------------- interaction -- */
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-tab],[data-goto],[data-step],[data-close],[data-mood],[data-ci],[data-del],button');
+    if (!t) return;
+
+    if (t.dataset.tab) return go(t.dataset.tab);
+    if (t.dataset.goto) return go(t.dataset.goto);
+    if (t.dataset.close !== undefined && t.closest('#worksheet')) return closeStep();
+    if (t.dataset.step) return openStep(+t.dataset.step);
+    if (t.id === 'add-question') return addQuestion();
+    if (t.dataset.qdel) return removeQuestion(t.dataset.qdel);
+    if (t.dataset.day) {
+      calSelected = t.dataset.day;
+      const c = fromISO(calSelected);
+      if (c) calMonth = { y: c.y, m: c.m };
+      render();
+      const card = document.querySelector('#view-daily .reading-card');
+      if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    if (t.dataset.cal !== undefined) {
+      const step = +t.dataset.cal;
+      if (step === 0) { const n = todayCivil(); calMonth = { y: n.y, m: n.m }; calSelected = iso(n); }
+      else { const n = addMonths({ y: calMonth.y, m: calMonth.m, d: 1 }, step); calMonth = { y: n.y, m: n.m }; }
+      render();
+      return;
+    }
+    if (t.dataset.week !== undefined) {
+      const n = addDays(fromISO(calSelected) || todayCivil(), 7 * (+t.dataset.week));
+      calSelected = iso(n); calMonth = { y: n.y, m: n.m };
+      render();
+      return;
+    }
+    if (t.id === 'cal-toggle') {
+      calExpanded = !calExpanded;
+      if (calExpanded) { const c = fromISO(calSelected) || todayCivil(); calMonth = { y: c.y, m: c.m }; }
+      render();
+      return;
+    }
+    if (t.id === 'copy-reading') {
+      const c = fromISO(calSelected) || todayCivil(), rf = readingFor(c);
+      const text = rf.title + '\n\n' + rf.body + '\n\n' + rf.closing + '\n\n— ' + longDate(c) + ', Anchor';
+      copyText(text, t);
+      return;
+    }
+    if (t.id === 'add-contact') return addContact();
+    if (t.dataset.cdel) {
+      S.contacts = allContacts().filter(c => c.id !== t.dataset.cdel);
+      save(true); render(); return;
+    }
+    if (t.dataset.scroll) {
+      const el = document.getElementById(t.dataset.scroll);
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    if (t.id === 'btn-theme') return nextTheme();
+    if (t.id === 'btn-account') return openAuth();
+    if (t.id === 'acct-create') return openAuth('signup');
+    if (t.id === 'acct-unlock') return openAuth('unlock');
+    if (t.id === 'acct-lock') return lockUp();
+    if (t.id === 'acct-forget') return confirmForget();
+    if (t.id === 'forget-yes') {
+      try { localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      account = null; vaultKey = null; save(true); render(); return;
+    }
+    if (t.dataset.authclose !== undefined && t.closest('#auth')) return closeAuth();
+    if (t.dataset.auth) { authScreen = t.dataset.auth; drawAuth(); return; }
+    if (t.id === 'auth-go') { submitAuth(t); return; }
+    if (t.id === 'rk-copy') { copyText(pendingRecovery || '', t); return; }
+    if (t.id === 'rk-download') { saveRecoveryFile(t); return; }
+    if (t.id === 'rk-done') { closeAuth(); return; }
+    if (t.id === 'unlock-banner') return openAuth('unlock');
+    if (t.id === 'btn-urgent') { go('toolkit'); if (!urge.running) startUrge(); return; }
+
+    /* clean date */
+    if (t.id === 'clean-set') {
+      const v = $('#clean-input').value;
+      const c = fromISO(v);
+      if (!c || cmp(c, todayCivil()) > 0) { $('#clean-input').focus(); return; }
+      S.cleanDate = v; save(true); render(); return;
+    }
+    if (t.id === 'clean-edit') { S.cleanDate = null; save(true); render(); return; }
+
+    /* check-in */
+    const key = iso(todayCivil());
+    if (t.dataset.mood) {
+      const ci = S.checkins[key] || (S.checkins[key] = { ts: Date.now() });
+      ci.mood = ci.mood === +t.dataset.mood ? null : +t.dataset.mood;
+      save(true); render(); return;
+    }
+    if (t.dataset.ci) {
+      const ci = S.checkins[key] || (S.checkins[key] = { ts: Date.now() });
+      ci[t.dataset.ci] = !ci[t.dataset.ci];
+      save(true); render(); return;
+    }
+
+    /* toolkit */
+    if (t.id === 'urge-toggle') { urge.running ? stopUrge() : startUrge(); render(); return; }
+    if (t.id === 'urge-reset') { stopUrge(); urge.t = 0; render(); return; }
+    if (t.id === 'ground-start' || t.id === 'ground-again') { ground.i = 0; render(); return; }
+    if (t.id === 'ground-next') { ground.i += 1; render(); return; }
+
+    /* journal */
+    if (t.id === 'j-save') {
+      const text = $('#j-text').value.trim();
+      if (!text) { $('#j-text').focus(); return; }
+      const tags = $('#j-tags').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 6);
+      const today = todayCivil();
+      S.journal.push({ id: 'e' + Date.now(), date: iso(today), ts: Date.now(), text, tags, mood: (S.checkins[iso(today)] || {}).mood || null });
+      save(true); render(); return;
+    }
+    if (t.dataset.del) { S.journal = S.journal.filter(e => e.id !== t.dataset.del); save(true); render(); return; }
+
+    /* data */
+    if (t.id === 'data-export') return doExport();
+    if (t.id === 'data-import') return showImport();
+    if (t.id === 'data-wipe') return confirmWipe();
+    if (t.id === 'wipe-yes') { S = Object.assign({}, BLANK, { theme: S.theme }); save(true); render(); return; }
+    if (t.id === 'io-cancel') { const io = $('#data-io'); io.hidden = true; io.innerHTML = ''; return; }
+    if (t.id === 'import-go') return doImport();
+    if (t.id === 'export-copy') {
+      const ta = $('#export-text'); ta.select();
+      try { document.execCommand('copy'); t.textContent = 'Copied'; } catch (e) { t.textContent = 'Select all and copy'; }
+      return;
+    }
+  });
+
+  document.addEventListener('input', ev => {
+    const el = ev.target;
+    if (el.dataset && el.dataset.prompt) {
+      S.steps[el.dataset.prompt] = el.value;
+      save();
+      const flag = document.querySelector('[data-flag="' + CSS.escape(el.dataset.prompt) + '"]');
+      if (flag) { flag.setAttribute('data-on', '1'); clearTimeout(flag._t); flag._t = setTimeout(() => flag.removeAttribute('data-on'), 1400); }
+      return;
+    }
+    if (el.dataset && (el.dataset.cname || el.dataset.cphone)) {
+      const id = el.dataset.cname || el.dataset.cphone;
+      updateContact(id, el.dataset.cname ? 'name' : 'phone', el.value);
+      if (el.dataset.cname) {
+        const av = el.closest('.person').querySelector('.person-avatar');
+        if (av) av.textContent = initials(el.value);
+      }
+      return;
+    }
+    if (el.dataset && el.dataset.qtext) {
+      const list = (S.custom && S.custom[openStepNumber]) || [];
+      const row = list.find(p => p.id === el.dataset.qtext);
+      if (row) { row.question = el.value; save(); }
+      return;
+    }
+    if (el.id === 'j-search') { journalQuery = el.value; const v = $('#view-journal'); const pos = el.selectionStart; render(); const n = $('#j-search'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
+  });
+
+  document.addEventListener('change', ev => {
+    if (ev.target.id === 'rk-ack') {
+      const b = document.getElementById('rk-done');
+      if (b) b.disabled = !ev.target.checked;
+      return;
+    }
+    if (ev.target.dataset.crole) { updateContact(ev.target.dataset.crole, 'role', ev.target.value); save(true); return; }
+    /* Fires when the phone field loses focus, so the Call and Text buttons
+       appear once there is a number — without re-rendering mid-keystroke. */
+    if (ev.target.dataset.cphone) { save(true); render(); return; }
+    if (ev.target.id === 'country') { S.country = ev.target.value; save(true); render(); }
+    if (ev.target.id === 'import-file') {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { const ta = $('#import-text'); if (ta) ta.value = String(r.result || ''); };
+      r.readAsText(f);
+    }
+  });
+
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && $('#worksheet').getAttribute('data-open')) closeStep();
+    if (ev.key === 'Escape' && document.getElementById('auth').getAttribute('data-open')) closeAuth();
+    if (ev.key === 'Enter' && ev.target.closest && ev.target.closest('#auth-body')) {
+      const go = document.getElementById('auth-go');
+      if (go) { ev.preventDefault(); submitAuth(go); }
+    }
+  });
+
+  function confirmForget() {
+    const io = $('#data-io'); if (!io) return;
+    io.hidden = false;
+    io.innerHTML = `<div class="stack">
+      <p class="small" style="color:var(--danger);font-weight:600">Removing the account deletes the encrypted copy on this device. If you have not exported a backup, everything you have written goes with it.</p>
+      <div class="row"><button class="btn danger small" id="forget-yes" type="button">Yes, remove it</button>
+      <button class="btn quiet small" id="io-cancel" type="button">Keep it</button></div>
+    </div>`;
+  }
+
+  function saveRecoveryFile(btn) {
+    const text = 'Anchor recovery key\n\n' + (pendingRecovery || '') + '\n\n'
+      + 'Keep this. It is the only way back into your account if you forget your password.\n'
+      + 'Nobody can reset that password for you — that is what keeps your writing private.\n';
+    const filename = 'anchor-recovery-key.txt';
+    if (downloads) {
+      downloads.save({ filename, data: text }).catch(() => copyText(text, btn));
+      return;
+    }
+    copyText(text, btn);
+  }
+
+  /* Clipboard, with the old-fashioned fallback for browsers that refuse the
+     modern one (file:// and some in-app webviews both do). */
+  function copyText(text, btn) {
+    const done = ok => {
+      const was = btn.textContent;
+      btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+      clearTimeout(btn._c); btn._c = setTimeout(() => { btn.textContent = was; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true), () => done(legacyCopy(text)));
+      return;
+    }
+    done(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function startUrge() { if (urge.running) return; urge.running = true; urge.timer = setInterval(tickUrge, 1000); }
+
+  /* ------------------------------------------------------------ data I/O -- */
+  let downloads = null;
+  if (window.claude && typeof window.claude.use === 'function') {
+    try { window.claude.use('downloads').then(d => { downloads = d; }).catch(() => {}); } catch (e) {}
+  }
+  function backupJSON() { return JSON.stringify({ app: 'anchor', version: 1, exported: new Date().toISOString(), data: S }, null, 2); }
+
+  async function doExport() {
+    const json = backupJSON();
+    const filename = 'anchor-backup-' + iso(todayCivil()) + '.json';
+    if (downloads) {
+      try { await downloads.save({ filename, data: json }); return; } catch (e) { /* fall through to copy */ }
+    }
+    const io = $('#data-io'); io.hidden = false;
+    io.innerHTML = `<div class="stack">
+      <p class="small muted">Copy this and keep it somewhere safe — a note to yourself, an email, a file. Restoring it later brings everything back.</p>
+      <textarea id="export-text" readonly style="min-height:130px;font-family:var(--mono);font-size:12px">${esc(json)}</textarea>
+      <div class="row"><button class="btn small" id="export-copy" type="button">Copy</button>
+      <button class="btn quiet small" id="io-cancel" type="button">Close</button></div>
+    </div>`;
+    $('#export-text').focus();
+  }
+
+  function showImport() {
+    const io = $('#data-io'); io.hidden = false;
+    io.innerHTML = `<div class="stack">
+      <p class="small muted">Choose a backup file, or paste the text of one. This replaces everything currently in the app.</p>
+      <input type="file" id="import-file" accept="application/json,.json">
+      <textarea id="import-text" placeholder="…or paste the backup here" style="min-height:110px;font-family:var(--mono);font-size:12px"></textarea>
+      <div class="row"><button class="btn small" id="import-go" type="button">Restore</button>
+      <button class="btn quiet small" id="io-cancel" type="button">Cancel</button></div>
+      <p class="small" id="import-msg"></p>
+    </div>`;
+  }
+
+  function doImport() {
+    const raw = $('#import-text').value.trim(), msg = $('#import-msg');
+    if (!raw) { msg.textContent = 'Paste a backup, or choose a file first.'; msg.style.color = 'var(--danger)'; return; }
+    let parsed;
+    try { parsed = JSON.parse(raw); } catch (e) {
+      msg.textContent = 'That is not a readable backup — it should start with a { and be the whole file.';
+      msg.style.color = 'var(--danger)'; return;
+    }
+    const d = parsed && parsed.data ? parsed.data : parsed;
+    if (!d || typeof d !== 'object' || (!d.steps && !d.journal && !d.cleanDate)) {
+      msg.textContent = 'That file does not look like an Anchor backup.'; msg.style.color = 'var(--danger)'; return;
+    }
+    S = Object.assign({}, BLANK, d);
+    if (!Array.isArray(S.journal)) S.journal = [];
+    if (!S.steps || typeof S.steps !== 'object') S.steps = {};
+    if (!S.custom || typeof S.custom !== 'object') S.custom = {};
+    if (!Array.isArray(S.contacts)) S.contacts = [];
+    if (!S.checkins || typeof S.checkins !== 'object') S.checkins = {};
+    save(true); applyTheme(); render();
+  }
+
+  function confirmWipe() {
+    const io = $('#data-io'); io.hidden = false;
+    io.innerHTML = `<div class="stack">
+      <p class="small" style="color:var(--danger);font-weight:600">This erases your clean date, every step answer, every check-in and every journal entry on this device. It cannot be undone.</p>
+      <div class="row"><button class="btn danger small" id="wipe-yes" type="button">Yes, erase everything</button>
+      <button class="btn quiet small" id="io-cancel" type="button">Keep it</button></div>
+    </div>`;
+  }
+
+  /* ========================================================================
+     ACCOUNT — end-to-end encrypted vault
+     ------------------------------------------------------------------------
+     What a person writes here is a Step Four inventory and a journal. If this
+     app ever syncs, the server must never be able to read either, so the
+     encryption happens on the device and only the ciphertext would ever leave
+     it. The shape is the usual envelope:
+
+       vault key  = random AES-GCM-256 key; encrypts the data, never stored raw
+       password   -> PBKDF2-SHA256 -> KEK  -> wraps the vault key
+       recovery key -> PBKDF2-SHA256 -> KEK2 -> wraps the SAME vault key
+
+     Two wraps, one vault key, so a forgotten password is recoverable from the
+     recovery key WITHOUT anyone else being able to decrypt anything. The
+     password itself is never stored, never sent, and cannot be reset by us —
+     that is the point, and it is why the recovery key screen makes people
+     confirm they have saved it.
+
+     SYNC IS NOT CONNECTED. Nothing is uploaded; the encrypted vault sits in
+     this browser. Wiring a backend means adding two calls — PUT the blob,
+     GET the blob — and changing nothing about the crypto below.
+     ====================================================================== */
+  const PBKDF2_ITERS = 310000;
+  const ACCOUNT_KEY = 'anchor.account';
+  const SESSION_KEY = 'anchor.session';
+
+  const subtle = (window.crypto && window.crypto.subtle) || null;
+  const cryptoAvailable = !!subtle && !!(window.crypto && window.crypto.getRandomValues);
+
+  let account = null;      // {email, salt, rkSalt, iters, wrapPw, wrapRk, iv*, blob}
+  let vaultKey = null;     // CryptoKey, in memory while unlocked
+  let authScreen = 'signin';
+  let pendingRecovery = null;
+
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = str => Uint8Array.from(atob(str), ch => ch.charCodeAt(0));
+  const randBytes = n => window.crypto.getRandomValues(new Uint8Array(n));
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+
+  function loadAccount() {
+    try { const raw = localStorage.getItem(ACCOUNT_KEY); account = raw ? JSON.parse(raw) : null; }
+    catch (e) { account = null; }
+  }
+  function saveAccount() {
+    try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account)); } catch (e) { storageWorks = false; }
+  }
+
+  async function deriveKEK(secret, saltB64) {
+    const base = await subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+    return subtle.deriveKey(
+      { name: 'PBKDF2', salt: unb64(saltB64), iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+  }
+  async function wrapVaultKey(key, kek) {
+    const iv = randBytes(12);
+    const wrapped = await subtle.wrapKey('raw', key, kek, { name: 'AES-GCM', iv });
+    return { iv: b64(iv), key: b64(wrapped) };
+  }
+  async function unwrapVaultKey(wrap, kek) {
+    return subtle.unwrapKey('raw', unb64(wrap.key), kek, { name: 'AES-GCM', iv: unb64(wrap.iv) },
+      { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  }
+
+  /* Grouped, unambiguous alphabet — no 0/O or 1/I to misread off a bit of paper. */
+  function makeRecoveryKey() {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = randBytes(24);
+    let out = '';
+    for (let i = 0; i < 24; i += 1) {
+      out += alphabet[bytes[i] % alphabet.length];
+      if (i % 4 === 3 && i < 23) out += '-';
+    }
+    return out;
+  }
+
+  async function encryptVault() {
+    if (!vaultKey) return;
+    const iv = randBytes(12);
+    const data = enc.encode(JSON.stringify(S));
+    const blob = await subtle.encrypt({ name: 'AES-GCM', iv }, vaultKey, data);
+    account.blob = b64(blob);
+    account.blobIv = b64(iv);
+    account.updated = new Date().toISOString();
+    saveAccount();
+    /* With an account, no readable copy is left behind. */
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  async function decryptVault() {
+    if (!account || !account.blob) return null;
+    const plain = await subtle.decrypt(
+      { name: 'AES-GCM', iv: unb64(account.blobIv) }, vaultKey, unb64(account.blob));
+    return JSON.parse(dec.decode(plain));
+  }
+
+  async function rememberSession(keep) {
+    try {
+      if (!keep) { localStorage.removeItem(SESSION_KEY); return; }
+      const raw = await subtle.exportKey('raw', vaultKey);
+      localStorage.setItem(SESSION_KEY, b64(raw));
+    } catch (e) {}
+  }
+  async function restoreSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw || !account) return false;
+      vaultKey = await subtle.importKey('raw', unb64(raw), { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+      const data = await decryptVault();
+      if (data) S = Object.assign({}, BLANK, data);
+      return true;
+    } catch (e) { vaultKey = null; return false; }
+  }
+
+  const signedIn = () => !!(account && vaultKey);
+  const locked = () => !!(account && !vaultKey);
+
+  async function createAccount(email, password, keep) {
+    const salt = b64(randBytes(16)), rkSalt = b64(randBytes(16));
+    const recovery = makeRecoveryKey();
+    vaultKey = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+    const [wrapPw, wrapRk] = await Promise.all([
+      deriveKEK(password, salt).then(k => wrapVaultKey(vaultKey, k)),
+      deriveKEK(recovery, rkSalt).then(k => wrapVaultKey(vaultKey, k))
+    ]);
+    account = { email, salt, rkSalt, iters: PBKDF2_ITERS, wrapPw, wrapRk, created: new Date().toISOString() };
+    await encryptVault();
+    await rememberSession(keep);
+    pendingRecovery = recovery;
+    return recovery;
+  }
+
+  async function unlock(secret, which, keep) {
+    const kek = await deriveKEK(secret, which === 'rk' ? account.rkSalt : account.salt);
+    vaultKey = await unwrapVaultKey(which === 'rk' ? account.wrapRk : account.wrapPw, kek);
+    const data = await decryptVault();
+    if (data) S = Object.assign({}, BLANK, data);
+    await rememberSession(keep);
+  }
+
+  async function changePassword(newPassword) {
+    const salt = b64(randBytes(16));
+    const kek = await deriveKEK(newPassword, salt);
+    account.salt = salt;
+    account.wrapPw = await wrapVaultKey(vaultKey, kek);
+    saveAccount();
+  }
+
+  function lockUp() {
+    vaultKey = null;
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    S = Object.assign({}, BLANK);
+    render();
+  }
+
+  /* ------------------------------------------------------------ auth UI -- */
+  function openAuth(screen) {
+    authScreen = screen || (locked() ? 'unlock' : account ? 'unlock' : 'signup');
+    drawAuth();
+    document.getElementById('auth').setAttribute('data-open', '1');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAuth() {
+    document.getElementById('auth').removeAttribute('data-open');
+    document.body.style.overflow = '';
+    pendingRecovery = null;
+    render();
+  }
+
+  function drawAuth() {
+    const head = { signup: 'Create an account', signin: 'Sign in', unlock: 'Welcome back',
+                   recovery: 'Your recovery key', forgot: 'Use your recovery key' }[authScreen];
+    document.getElementById('auth-title').textContent = head;
+    document.getElementById('auth-eyebrow').textContent = authScreen === 'recovery' ? 'Write this down' : 'Account';
+    const body = document.getElementById('auth-body');
+
+    if (!cryptoAvailable) {
+      body.innerHTML = `<p class="reading">This browser will not let the app encrypt anything, so accounts are switched off here. Everything still works and is still saved on this device.</p>
+        <p class="small muted">Encryption needs a secure page. Opening the app over https, rather than from a file, switches it back on.</p>`;
+      return;
+    }
+
+    if (authScreen === 'recovery') {
+      body.innerHTML = `
+        <p class="reading">Your password encrypts everything you write. Nobody can reset it for you — not us, not anyone — so this key is the only way back in if you forget it.</p>
+        <div class="rk">${esc(pendingRecovery || '')}</div>
+        <div class="row">
+          <button class="btn quiet small" type="button" id="rk-copy">Copy</button>
+          <button class="btn quiet small" type="button" id="rk-download">Save as a file</button>
+        </div>
+        <label class="checkrow"><input type="checkbox" id="rk-ack"> I have written this down somewhere safe.</label>
+        <button class="btn block" type="button" id="rk-done" disabled>Finish</button>`;
+      return;
+    }
+
+    if (authScreen === 'forgot') {
+      body.innerHTML = `
+        <p class="reading">Enter the recovery key you saved when you made the account. It gets you back in, and then you can set a new password.</p>
+        <label class="field"><span>Recovery key</span>
+          <input type="text" id="auth-rk" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></label>
+        <label class="field"><span>New password</span>
+          <input type="password" id="auth-newpw" autocomplete="new-password"></label>
+        <p class="authmsg" id="auth-msg"></p>
+        <button class="btn block" type="button" id="auth-go">Unlock and set password</button>
+        <button class="linkish" type="button" data-auth="unlock">Back</button>`;
+      return;
+    }
+
+    const isSignup = authScreen === 'signup';
+    body.innerHTML = `
+      ${isSignup
+        ? `<p class="reading">An account lets you pick this up on another device. What you write is encrypted on this device first, with your password — so even if it is ever stored somewhere, it cannot be read by anyone but you.</p>`
+        : `<p class="reading">${account ? 'Enter your password to unlock what you have written.' : 'Sign in to the account on this device.'}</p>`}
+
+      ${isSignup || !account ? `<label class="field"><span>Email</span>
+        <input type="email" id="auth-email" autocomplete="email" value="${esc(account ? account.email : '')}" placeholder="you@example.com"></label>` : `<p class="small muted">${esc(account.email)}</p>`}
+
+      <label class="field"><span>Password</span>
+        <input type="password" id="auth-pw" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? 'At least 10 characters' : ''}"></label>
+      ${isSignup ? `<label class="field"><span>Password again</span>
+        <input type="password" id="auth-pw2" autocomplete="new-password"></label>` : ''}
+
+      <label class="checkrow"><input type="checkbox" id="auth-keep" checked> Keep me signed in on this device.</label>
+      <p class="authmsg" id="auth-msg"></p>
+      <button class="btn block" type="button" id="auth-go">${isSignup ? 'Create account' : 'Unlock'}</button>
+
+      <div class="row" style="justify-content:space-between">
+        ${account && !isSignup ? '<button class="linkish" type="button" data-auth="forgot">I forgot my password</button>' : '<span></span>'}
+        ${account ? '' : `<button class="linkish" type="button" data-auth="${isSignup ? 'signin' : 'signup'}">${isSignup ? 'I already have an account' : 'Create an account instead'}</button>`}
+      </div>
+
+      <p class="note">Sync is not switched on yet, so your encrypted copy stays in this browser. Nothing has been uploaded anywhere.</p>`;
+  }
+
+  function authMsg(text, bad) {
+    const el = document.getElementById('auth-msg');
+    if (el) { el.textContent = text; el.setAttribute('data-bad', bad ? '1' : '0'); }
+  }
+
+  async function submitAuth(btn) {
+    const was = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Working…';
+    try {
+      if (authScreen === 'signup') {
+        const email = (document.getElementById('auth-email').value || '').trim();
+        const pw = document.getElementById('auth-pw').value;
+        const pw2 = document.getElementById('auth-pw2').value;
+        const keep = document.getElementById('auth-keep').checked;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { authMsg('That email address does not look right.', true); return; }
+        if (pw.length < 10) { authMsg('Use at least 10 characters. A short phrase works well.', true); return; }
+        if (pw !== pw2) { authMsg('The two passwords do not match.', true); return; }
+        await createAccount(email, pw, keep);
+        authScreen = 'recovery';
+        drawAuth();
+        return;
+      }
+      if (authScreen === 'forgot') {
+        const rk = (document.getElementById('auth-rk').value || '').trim().toUpperCase();
+        const npw = document.getElementById('auth-newpw').value;
+        if (npw.length < 10) { authMsg('The new password needs at least 10 characters.', true); return; }
+        try { await unlock(rk, 'rk', true); }
+        catch (e) { authMsg('That recovery key did not work. Check it character by character.', true); return; }
+        await changePassword(npw);
+        await encryptVault();
+        closeAuth();
+        return;
+      }
+      const pw = document.getElementById('auth-pw').value;
+      const keep = document.getElementById('auth-keep').checked;
+      try { await unlock(pw, 'pw', keep); }
+      catch (e) { authMsg('That password did not unlock it. Nothing has been lost — try again.', true); return; }
+      closeAuth();
+    } finally {
+      btn.disabled = false;
+      if (btn.textContent === 'Working…') btn.textContent = was;
+    }
+  }
+
+  /* ---------------------------------------------------------------- boot -- */
+  applyTheme();
+  render();
+  loadAccount();
+  if (account) {
+    /* A locked device still shows the crisis tools and the helplines — putting
+       a password in front of those would be the wrong thing at 3am. */
+    (cryptoAvailable ? restoreSession() : Promise.resolve(false)).then(ok => {
+      if (!ok) showUnlockBanner();
+      render();
+    });
+  }
+
+  function showUnlockBanner() {
+    if (document.getElementById('unlock-banner')) return;
+    const b = document.createElement('button');
+    b.id = 'unlock-banner'; b.type = 'button'; b.className = 'unlockbar';
+    b.innerHTML = 'Your writing is locked &mdash; <strong>unlock it</strong>';
+    document.querySelector('.topbar').insertAdjacentElement('afterend', b);
+  }
+})();
+</script>
+</body>
+</html>

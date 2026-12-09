@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "EXPO_PUBLIC_BMLT_PROXY=/api/bmlt npm run build:web",
+  "outputDirectory": "dist-web",
+  "functions": {
+    "api/bmlt.js": { "includeFiles": "src/lib/bmlt/rootServers.ts" }
+  },
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
